@@ -1,18 +1,17 @@
-# Nhận Làm Website HTML5 / CSS3 / JavaScript
+# Dịch Vụ Phát Triển Website Động & Ứng Dụng Android
 
-Website giới thiệu dịch vụ nhận code website theo yêu cầu bằng **HTML5, CSS3, JavaScript** với giao diện đẹp, animation mượt mà và tương thích mọi thiết bị.
+Nhận thiết kế và lập trình **Website động (Full-stack)** và **Ứng dụng Android** theo yêu cầu, hỗ trợ đa ngôn ngữ lập trình và công nghệ phù hợp với từng bài toán.
 
-## Dịch Vụ Nhận Làm
-- **Landing Page** giới thiệu sản phẩm / dịch vụ / cá nhân
-- **Website Giới Thiệu** cửa hàng, doanh nghiệp nhỏ
-- **Website Bán Hàng / Web App** cơ bản theo yêu cầu
-- **Hiệu ứng Animation** mượt mà bằng CSS3 & JavaScript (scroll reveal, hover, chuyển cảnh)
+## Lĩnh Vực Chính
+- **Website Động & Web App:** Xây dựng hệ thống có cơ sở dữ liệu, trang quản trị (Admin), xác thực người dùng, tích hợp API.
+- **Ứng Dụng Android:** Phát triển ứng dụng Android theo yêu cầu (Kotlin, Java, Flutter, React Native), kết nối API và cơ sở dữ liệu.
+- **Landing Page & Website Giới Thiệu:** Giao diện responsive, hiệu ứng chuyển động mượt mà.
 
 ## Công Nghệ Sử Dụng
-- **HTML5** chuẩn ngữ nghĩa
-- **CSS3** (Tailwind CSS, Keyframes Animation, Glassmorphism)
-- **JavaScript (ES6+)** xử lý tương tác & hiệu ứng động
+- **Frontend:** HTML5, CSS3, JavaScript/TypeScript, React, Next.js, Tailwind CSS
+- **Backend & Database:** Node.js, Python, PHP, Java, PostgreSQL, MySQL, MongoDB, Supabase
+- **Mobile (Android):** Kotlin, Java, Flutter, React Native
 
-## Liên Hệ Đặt Làm Web
+## Liên Hệ
 - **Facebook:** [facebook.com/tralaledo.cs](https://www.facebook.com/tralaledo.cs)
 - **TikTok:** [tiktok.com/@supabase_](https://www.tiktok.com/@supabase_)

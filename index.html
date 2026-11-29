@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebCode — Nhận Code Website HTML5, CSS3, JavaScript</title>
-  <meta name="description" content="Nhận code website theo yêu cầu bằng HTML5, CSS3, JavaScript. Giao diện gọn đẹp, animation mượt mà, giá hợp lý. Liên hệ qua Facebook hoặc TikTok." />
+  <title>WebCode — Phát Triển Website Động &amp; Ứng Dụng Android Theo Yêu Cầu</title>
+  <meta name="description" content="Nhận phát triển website động, hệ thống web đa ngôn ngữ lập trình và ứng dụng Android theo yêu cầu. Trao đổi trực tiếp, quy trình rõ ràng, chi phí hợp lý." />
 
-  <!-- Google Fonts: Be Vietnam Pro + JetBrains Mono (Chuẩn tiếng Việt) -->
+  <!-- Google Fonts: Be Vietnam Pro + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -20,13 +20,6 @@
           fontFamily: {
             sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            surface: {
-              bg: '#090D16',
-              card: '#111827',
-              elevated: '#1B2336',
-            },
           },
         },
       },
@@ -47,14 +40,12 @@
       overflow-x: hidden;
     }
 
-    /* Subtle dot grid */
     .bg-dots {
       background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
       background-size: 28px 28px;
       mask-image: radial-gradient(ellipse 75% 55% at 50% 15%, #000 30%, transparent 100%);
     }
 
-    /* Clean glass card */
     .ui-card {
       background: rgba(17, 24, 39, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -67,7 +58,6 @@
       box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.8);
     }
 
-    /* Subtle ambient glow */
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.45; transform: scale(1); }
       50% { opacity: 0.7; transform: scale(1.06); }
@@ -76,7 +66,6 @@
       animation: pulseGlow 9s ease-in-out infinite;
     }
 
-    /* Focus ring for accessibility */
     a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 2px solid #38BDF8;
       outline-offset: 2px;
@@ -126,7 +115,7 @@
         <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/20 transition-all whitespace-nowrap">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Nhắn Facebook</span>
+          <span>Liên hệ Facebook</span>
         </a>
       </div>
     </div>
@@ -138,26 +127,26 @@
     <section class="max-w-5xl mx-auto px-5 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-20 text-center">
       <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-xs font-mono font-medium text-sky-300 mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>HTML5 • CSS3 • JavaScript</span>
+        <span>Web Động (Full-Stack) • Ứng Dụng Android</span>
       </div>
 
-      <h1 class="hero-stagger text-3xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight text-white leading-[1.2] max-w-3xl mx-auto mb-5">
-        Nhận Code Website Theo Yêu Cầu
+      <h1 class="hero-stagger text-3xl sm:text-5xl md:text-[52px] font-extrabold tracking-tight text-white leading-[1.2] max-w-3xl mx-auto mb-5">
+        Phát Triển Website Động
         <span class="block mt-1 bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">
-          Giao Diện Gọn Đẹp &amp; Animation Mượt
+          &amp; Ứng Dụng Android Theo Yêu Cầu
         </span>
       </h1>
 
       <p class="hero-stagger text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-        Mình nhận làm Landing Page, Website giới thiệu và Web bán hàng cơ bản bằng <strong class="text-white font-semibold">HTML5, CSS3, JavaScript</strong>. Code sạch, hiển thị tốt trên điện thoại và máy tính, chi phí hợp lý.
+        Chúng tôi nhận thiết kế và lập trình các hệ thống website động, ứng dụng Android bằng đa dạng ngôn ngữ và công nghệ phù hợp với nhu cầu thực tế của bạn. Quy trình làm việc minh bạch, hỗ trợ tận tình.
       </p>
 
       <!-- Tech Pills -->
       <div class="hero-stagger flex flex-wrap items-center justify-center gap-2.5 mb-9">
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-orange-300">HTML5</span>
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-sky-300">CSS3 / Tailwind</span>
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-amber-300">JavaScript</span>
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-emerald-300">Responsive + Animation</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-sky-300">React / Next.js / Vue</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-emerald-300">Node.js / Python / PHP / Java</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-amber-300">Android (Kotlin / Java / Flutter)</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-purple-300">PostgreSQL / MySQL / Supabase</span>
       </div>
 
       <!-- Primary CTAs -->
@@ -165,12 +154,12 @@
         <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition-all whitespace-nowrap">
           <i data-lucide="message-square" class="w-4 h-4"></i>
-          <span>Liên Hệ Facebook</span>
+          <span>Trao Đổi Qua Facebook</span>
         </a>
         <a href="#calculator"
            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-slate-100 font-semibold text-sm sm:text-base transition-all whitespace-nowrap">
           <i data-lucide="calculator" class="w-4 h-4 text-sky-400"></i>
-          <span>Xem Bảng Giá</span>
+          <span>Tham Khảo Chi Phí</span>
         </a>
       </div>
     </section>
@@ -178,24 +167,24 @@
     <!-- SERVICES SECTION -->
     <section id="services" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-11">
-        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Dịch vụ</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Các Loại Website Nhận Làm</h2>
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Lĩnh vực</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Dịch Vụ Cung Cấp</h2>
       </div>
 
       <div class="gsap-grid grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="gsap-item ui-card p-6 rounded-2xl flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-5">
-              <i data-lucide="layout-template" class="w-5 h-5"></i>
+              <i data-lucide="server" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">Landing Page</h3>
+            <h3 class="text-lg font-bold text-white mb-2">Website Động &amp; Web App</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Trang giới thiệu sản phẩm, dịch vụ hoặc trang cá nhân (portfolio, link bio) trình bày rõ ràng, có hiệu ứng chuyển động mượt mà.
+              Xây dựng website có cơ sở dữ liệu, đăng nhập/phân quyền, trang quản trị Admin, xử lý đơn hàng và kết nối API theo yêu cầu nghiệp vụ.
             </p>
           </div>
           <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300">
-            <span>Hỏi giá qua Facebook</span>
+            <span>Tư vấn qua Facebook</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -203,16 +192,16 @@
         <div class="gsap-item ui-card p-6 rounded-2xl flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
-              <i data-lucide="globe" class="w-5 h-5"></i>
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">Website Giới Thiệu</h3>
+            <h3 class="text-lg font-bold text-white mb-2">Ứng Dụng Android</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Website nhiều mục cho cửa hàng hoặc nhóm nhỏ: giới thiệu, dịch vụ, bảng giá, form liên hệ và tương thích mọi màn hình.
+              Phát triển ứng dụng Android bằng Kotlin, Java, Flutter hoặc React Native; đồng bộ dữ liệu thời gian thực qua REST API hoặc Firebase/Supabase.
             </p>
           </div>
           <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
-            <span>Hỏi giá qua Facebook</span>
+            <span>Tư vấn qua Facebook</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -220,16 +209,16 @@
         <div class="gsap-item ui-card p-6 rounded-2xl flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
-              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              <i data-lucide="layout-template" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">Web Bán Hàng / Tùy Chỉnh</h3>
+            <h3 class="text-lg font-bold text-white mb-2">Landing Page &amp; Website Giới Thiệu</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Trang trưng bày sản phẩm, lọc danh mục, giỏ hàng hoặc tính năng tương tác viết bằng JavaScript theo yêu cầu riêng.
+              Thiết kế trang giới thiệu sản phẩm, dịch vụ hoặc hồ sơ cá nhân với bố cục rõ ràng, hiệu ứng chuyển động mượt và tương thích đa thiết bị.
             </p>
           </div>
           <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300">
-            <span>Hỏi giá qua Facebook</span>
+            <span>Tư vấn qua Facebook</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -239,26 +228,26 @@
     <!-- TECH STACK SECTION -->
     <section id="tech" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-11">
-        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Công nghệ</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Code Thuần HTML5 • CSS3 • JavaScript</h2>
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Ngăn xếp công nghệ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Hỗ Trợ Đa Ngôn Ngữ Lập Trình</h2>
       </div>
 
       <div class="gsap-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-orange-400 font-mono font-bold text-base mb-1.5">HTML5</div>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Cấu trúc rõ ràng, dễ đọc, dễ chỉnh sửa text và hình ảnh về sau.</p>
+          <div class="text-sky-400 font-mono font-bold text-base mb-1.5">Frontend</div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue, Tailwind CSS.</p>
         </div>
         <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-sky-400 font-mono font-bold text-base mb-1.5">CSS3 / Tailwind</div>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Bố cục gọn gàng, màu sắc dễ nhìn, hiệu ứng hover và chuyển động mượt.</p>
+          <div class="text-emerald-400 font-mono font-bold text-base mb-1.5">Backend</div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Node.js (Express/NestJS), Python (FastAPI/Django), PHP (Laravel), Java.</p>
         </div>
         <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-amber-400 font-mono font-bold text-base mb-1.5">JavaScript</div>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Xử lý tương tác mượt mà: scroll animation, tính giá, modal, menu mobile.</p>
+          <div class="text-amber-400 font-mono font-bold text-base mb-1.5">Android Mobile</div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Kotlin, Java Android Native, Flutter, React Native, đóng gói APK/AAB.</p>
         </div>
         <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-emerald-400 font-mono font-bold text-base mb-1.5">Responsive</div>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Hiển thị ổn định trên điện thoại, máy tính bảng và màn hình desktop.</p>
+          <div class="text-purple-400 font-mono font-bold text-base mb-1.5">Database &amp; API</div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">PostgreSQL, MySQL, MongoDB, Supabase, Firebase, RESTful API.</p>
         </div>
       </div>
     </section>
@@ -267,52 +256,52 @@
     <section id="calculator" class="max-w-5xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="ui-card rounded-3xl p-6 sm:p-9">
         <div class="text-center mb-8">
-          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Báo giá tham khảo</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Ước Tính Chi Phí</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Chọn loại website và tính năng bạn cần để xem mức giá dự kiến</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Ước tính chi phí</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Bảng Giá Tham Khảo</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Chi phí thực tế sẽ được trao đổi cụ thể dựa trên yêu cầu chức năng của bạn</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <div class="lg:col-span-2 space-y-6">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">1. Loại website:</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">1. Loại sản phẩm:</label>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="type-selector">
-                <button type="button" data-price="1200000" data-name="Landing Page"
+                <button type="button" data-price="1200000" data-name="Landing Page / Web Tĩnh"
                         class="calc-type-btn cursor-pointer p-4 rounded-xl border border-sky-500 bg-sky-500/15 text-white text-left transition-all">
                   <div class="font-bold text-sm">Landing Page</div>
                   <div class="text-xs text-sky-300 mt-1">Từ 1.200.000đ</div>
                 </button>
-                <button type="button" data-price="2200000" data-name="Web Giới Thiệu"
+                <button type="button" data-price="2500000" data-name="Website Động (Full-Stack)"
                         class="calc-type-btn cursor-pointer p-4 rounded-xl border border-slate-700 bg-slate-800/40 text-slate-300 hover:border-slate-500 text-left transition-all">
-                  <div class="font-bold text-sm">Web Giới Thiệu</div>
-                  <div class="text-xs text-slate-400 mt-1">Từ 2.200.000đ</div>
+                  <div class="font-bold text-sm">Website Động</div>
+                  <div class="text-xs text-slate-400 mt-1">Từ 2.500.000đ</div>
                 </button>
-                <button type="button" data-price="3900000" data-name="Web Bán Hàng"
+                <button type="button" data-price="3500000" data-name="Ứng dụng Android"
                         class="calc-type-btn cursor-pointer p-4 rounded-xl border border-slate-700 bg-slate-800/40 text-slate-300 hover:border-slate-500 text-left transition-all">
-                  <div class="font-bold text-sm">Web Bán Hàng</div>
-                  <div class="text-xs text-slate-400 mt-1">Từ 3.900.000đ</div>
+                  <div class="font-bold text-sm">App Android</div>
+                  <div class="text-xs text-slate-400 mt-1">Từ 3.500.000đ</div>
                 </button>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">2. Tính năng thêm (nếu cần):</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">2. Tính năng bổ sung (tùy chọn):</label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="300000" data-name="Animation nâng cao">
-                  <span class="text-xs sm:text-sm text-slate-200">Animation nâng cao (+300k)</span>
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="500000" data-name="Trang quản trị Admin">
+                  <span class="text-xs sm:text-sm text-slate-200">Trang quản trị Admin (+500k)</span>
                 </label>
                 <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="300000" data-name="Form gửi Telegram">
-                  <span class="text-xs sm:text-sm text-slate-200">Form gửi về Telegram (+300k)</span>
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="400000" data-name="Tích hợp API / Thanh toán">
+                  <span class="text-xs sm:text-sm text-slate-200">Tích hợp API / Thanh toán (+400k)</span>
                 </label>
                 <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="350000" data-name="Song ngữ Anh - Việt">
-                  <span class="text-xs sm:text-sm text-slate-200">Song ngữ Anh - Việt (+350k)</span>
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="350000" data-name="Đa ngôn ngữ (i18n)">
+                  <span class="text-xs sm:text-sm text-slate-200">Hỗ trợ đa ngôn ngữ (+350k)</span>
                 </label>
                 <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="250000" data-name="Hỗ trợ đưa web lên mạng">
-                  <span class="text-xs sm:text-sm text-slate-200">Đưa web lên GitHub / Vercel (+250k)</span>
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="300000" data-name="Triển khai Server / Hosting">
+                  <span class="text-xs sm:text-sm text-slate-200">Hỗ trợ Deploy lên Server (+300k)</span>
                 </label>
               </div>
             </div>
@@ -323,11 +312,11 @@
             <div>
               <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Chi phí dự kiến</div>
               <div class="text-3xl font-extrabold text-white mb-1" id="total-price-display">1.200.000đ</div>
-              <div class="text-xs text-slate-400 mb-5">Có thể trao đổi thêm tùy yêu cầu cụ thể</div>
+              <div class="text-xs text-slate-400 mb-5">Mức giá mang tính tham khảo, có thể trao đổi thêm</div>
 
               <div class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4 mb-6" id="summary-items">
                 <div class="flex justify-between font-medium">
-                  <span>Landing Page</span>
+                  <span>Landing Page / Web Tĩnh</span>
                   <span>1.200.000đ</span>
                 </div>
               </div>
@@ -336,7 +325,7 @@
             <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
                class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm text-center shadow-lg shadow-sky-500/20 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Nhắn Facebook Chốt Giá</span>
+              <span>Trao Đổi Qua Facebook</span>
             </a>
           </div>
         </div>
@@ -347,29 +336,29 @@
     <section id="workflow" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-11">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Quy trình</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">4 Bước Làm Việc</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Quy Trình Làm Việc</h2>
       </div>
 
       <div class="gsap-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-xs font-mono font-bold text-sky-400 mb-2">01. Trao đổi</div>
-          <h3 class="font-bold text-white text-base mb-1.5">Nhận yêu cầu</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Bạn nhắn qua Facebook, gửi ý tưởng hoặc giao diện mẫu bạn muốn làm.</p>
+          <div class="text-xs font-mono font-bold text-sky-400 mb-2">01. Tiếp nhận</div>
+          <h3 class="font-bold text-white text-base mb-1.5">Trao đổi yêu cầu</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Tiếp nhận mô tả chức năng, nền tảng (Web hoặc Android) và công nghệ mong muốn.</p>
         </div>
         <div class="gsap-item ui-card p-5 rounded-2xl">
           <div class="text-xs font-mono font-bold text-emerald-400 mb-2">02. Thống nhất</div>
-          <h3 class="font-bold text-white text-base mb-1.5">Báo giá &amp; Thời gian</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Chốt mức giá và thời gian hoàn thành rõ ràng trước khi bắt đầu.</p>
+          <h3 class="font-bold text-white text-base mb-1.5">Báo giá &amp; Tiến độ</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Thống nhất phạm vi công việc, chi phí và thời gian hoàn thành dự kiến.</p>
         </div>
         <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-xs font-mono font-bold text-amber-400 mb-2">03. Thực hiện</div>
-          <h3 class="font-bold text-white text-base mb-1.5">Code &amp; Gửi xem trước</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Mình code HTML5/CSS3/JS, gửi link cho bạn xem thử và chỉnh sửa theo ý.</p>
+          <div class="text-xs font-mono font-bold text-amber-400 mb-2">03. Phát triển</div>
+          <h3 class="font-bold text-white text-base mb-1.5">Lập trình &amp; Kiểm thử</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Xây dựng giao diện, backend/database hoặc app Android, gửi bản chạy thử để kiểm tra.</p>
         </div>
         <div class="gsap-item ui-card p-5 rounded-2xl">
           <div class="text-xs font-mono font-bold text-purple-400 mb-2">04. Bàn giao</div>
-          <h3 class="font-bold text-white text-base mb-1.5">Gửi source code</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Bàn giao đầy đủ file code và hỗ trợ đưa website lên mạng nếu cần.</p>
+          <h3 class="font-bold text-white text-base mb-1.5">Nghiệm thu &amp; Hỗ trợ</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Bàn giao đầy đủ mã nguồn, hướng dẫn cài đặt hoặc hỗ trợ đưa lên server.</p>
         </div>
       </div>
     </section>
@@ -377,38 +366,38 @@
     <!-- FAQ SECTION -->
     <section id="faq" class="max-w-3xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Hỏi đáp</span>
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Giải đáp</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Câu Hỏi Thường Gặp</h2>
       </div>
 
       <div class="space-y-3">
         <div class="ui-card rounded-2xl overflow-hidden">
           <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
-            <span>Thời gian làm một website mất bao lâu?</span>
+            <span>Có nhận làm theo ngôn ngữ lập trình chỉ định không?</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Thường mất từ 2 – 5 ngày tùy số lượng mục và hiệu ứng animation bạn yêu cầu.
+            Có. Bạn có thể yêu cầu cụ thể ngôn ngữ hoặc framework (ví dụ React, Next.js, Node.js, Python, PHP, Kotlin, Java, Flutter) tùy theo nhu cầu dự án.
           </div>
         </div>
 
         <div class="ui-card rounded-2xl overflow-hidden">
           <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
-            <span>Mình có nhận được toàn bộ source code không?</span>
+            <span>App Android có bàn giao cả file APK và mã nguồn không?</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Có. Sau khi xong, mình gửi toàn bộ file HTML, CSS, JavaScript để bạn tự quản lý hoặc chỉnh sửa.
+            Có. Chúng tôi bàn giao cả bộ mã nguồn (source code) và file build (APK/AAB) kèm hướng dẫn chạy dự án.
           </div>
         </div>
 
         <div class="ui-card rounded-2xl overflow-hidden">
           <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
-            <span>Chưa biết cách đưa web lên mạng thì sao?</span>
+            <span>Thời gian hoàn thành một dự án là bao lâu?</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
           </button>
           <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Mình có hỗ trợ đưa web lên miễn phí qua GitHub Pages hoặc Vercel để bạn có link dùng ngay.
+            Tùy theo mức độ phức tạp của tính năng, thông thường từ 3 – 7 ngày đối với website động và 5 – 14 ngày đối với ứng dụng Android.
           </div>
         </div>
       </div>
@@ -422,7 +411,7 @@
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <div class="font-bold text-lg text-white mb-1">WebCode<span class="text-sky-400">.</span></div>
-          <p class="text-xs sm:text-sm text-slate-400">Nhận code website HTML5, CSS3, JavaScript theo yêu cầu.</p>
+          <p class="text-xs sm:text-sm text-slate-400">Phát triển Website động &amp; Ứng dụng Android theo yêu cầu.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -440,7 +429,7 @@
       </div>
 
       <div class="mt-8 pt-5 border-t border-white/[0.05] text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>© 2026 WebCode. HTML5, CSS3 &amp; JavaScript.</span>
+        <span>© 2026 WebCode.</span>
         <span>Liên hệ trực tiếp qua Facebook hoặc TikTok</span>
       </div>
     </div>
@@ -448,7 +437,7 @@
 
   <!-- Floating Facebook Button -->
   <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-     aria-label="Nhắn tin Facebook"
+     aria-label="Liên hệ Facebook"
      class="fixed bottom-5 right-5 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-xl shadow-sky-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
     <i data-lucide="message-circle" class="w-6 h-6"></i>
   </a>
@@ -456,7 +445,6 @@
   <script>
     lucide.createIcons();
 
-    // GSAP Motion (Respects prefers-reduced-motion)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion && typeof gsap !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
@@ -494,7 +482,7 @@
     const summaryItems = document.getElementById('summary-items');
 
     let basePrice = 1200000;
-    let baseName = 'Landing Page';
+    let baseName = 'Landing Page / Web Tĩnh';
 
     function formatVND(num) {
       return num.toLocaleString('vi-VN') + 'đ';
