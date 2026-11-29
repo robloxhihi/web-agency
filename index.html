@@ -1,612 +1,815 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebCode — Phát triển Website động &amp; Ứng dụng Android</title>
-  <meta name="description" content="Nhận thiết kế và lập trình Website động, Landing Page và Ứng dụng Android theo yêu cầu. Hỗ trợ đa ngôn ngữ lập trình và đa ngôn ngữ hiển thị miễn phí." />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nhận Code Website — HTML5 · CSS3 · JavaScript · Animation</title>
+  <meta name="description" content="Nhận thiết kế và lập trình website theo yêu cầu. Giao diện đẹp, animation mượt mà. Liên hệ Facebook hoặc TikTok."/>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
 
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            ink: '#0F172A',
-            muted: '#475569',
-            line: '#E2E8F0',
-            paper: '#FAFAFA',
-            brand: '#2563EB',
+            heading: ['Syne','sans-serif'],
+            body:    ['Inter','sans-serif'],
           },
         },
       },
     };
   </script>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+    :root {
+      --void:   #060609;
+      --surface:#0d0d14;
+      --panel:  #12121c;
+      --border: rgba(255,255,255,.08);
+      --brand:  #7c6dfa;
+      --cyan:   #22d3ee;
+      --green:  #34d399;
+      --text:   #f0eeff;
+      --muted:  #8b8b9e;
+    }
+
+    html { background: var(--void); color: var(--text); }
     body {
-      background-color: #FAFAFA;
-      color: #0F172A;
-      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-family: 'Inter', sans-serif;
+      background: var(--void);
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle page entrance */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero-enter {
-      animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    /* Smooth tab panel switch */
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .panel-active {
-      animation: panelIn 0.25s ease both;
+    /* ─── Noise texture overlay ─── */
+    body::before {
+      content:'';
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity:.4;
     }
 
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid #2563EB;
-      outline-offset: 2px;
+    /* ─── Animated mesh gradient ─── */
+    .mesh {
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,109,250,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 45% at 80% 20%, rgba(34,211,238,.12) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 50% at 50% 90%, rgba(52,211,153,.09) 0%, transparent 70%);
+      animation: meshMove 20s ease-in-out infinite alternate;
+    }
+    @keyframes meshMove {
+      0%  { transform: scale(1)   rotate(0deg);  }
+      50% { transform: scale(1.06) rotate(1.5deg); }
+      100%{ transform: scale(1)   rotate(0deg);  }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-enter, .panel-active {
-        animation: none !important;
-      }
+    /* ─── Scroll-reveal ─── */
+    .reveal {
+      opacity:0;
+      transform: translateY(32px);
+      transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.up { opacity:1; transform:none; }
+
+    /* ─── Glass card ─── */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius:1.25rem;
+      transition: border-color .3s ease, box-shadow .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .card:hover {
+      border-color: rgba(124,109,250,.4);
+      box-shadow: 0 0 0 1px rgba(124,109,250,.15), 0 20px 48px -16px rgba(124,109,250,.2);
+      transform: translateY(-3px);
+    }
+
+    /* ─── Gradient text ─── */
+    .g-text {
+      background: linear-gradient(130deg, #a78bfa 0%, #38bdf8 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .g-text-2 {
+      background: linear-gradient(130deg, #f9a8d4 0%, #c084fc 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ─── Animated underline link ─── */
+    .link-underline {
+      position:relative; display:inline-block;
+    }
+    .link-underline::after {
+      content:'';
+      position:absolute; bottom:-2px; left:0; width:0; height:1.5px;
+      background: var(--brand);
+      transition: width .3s ease;
+    }
+    .link-underline:hover::after { width:100%; }
+
+    /* ─── Pill badge ─── */
+    .pill {
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.35rem .9rem;
+      border-radius:9999px;
+      border: 1px solid rgba(124,109,250,.35);
+      background: rgba(124,109,250,.08);
+      font-size:.72rem; font-weight:600; letter-spacing:.05em;
+      color: #c4b9ff;
+    }
+
+    /* ─── Gradient button ─── */
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:.85rem 1.75rem;
+      border-radius:.875rem;
+      background: linear-gradient(135deg, #7c6dfa 0%, #38bdf8 100%);
+      color:#fff; font-weight:700; font-size:.9rem;
+      box-shadow: 0 8px 24px -8px rgba(124,109,250,.55);
+      transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, filter .25s ease;
+      white-space:nowrap;
+    }
+    .btn-primary:hover {
+      transform:scale(1.04);
+      box-shadow: 0 12px 32px -8px rgba(124,109,250,.7);
+      filter: brightness(1.08);
+    }
+    .btn-primary:active { transform:scale(.97); }
+
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:.85rem 1.75rem;
+      border-radius:.875rem;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text); font-weight:600; font-size:.9rem;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+      white-space:nowrap;
+    }
+    .btn-ghost:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); transform:scale(1.02); }
+
+    /* ─── Floating code tags ─── */
+    @keyframes floatA {
+      0%,100% { transform:translateY(0px) rotate(-2deg); }
+      50%      { transform:translateY(-10px) rotate(1deg); }
+    }
+    @keyframes floatB {
+      0%,100% { transform:translateY(0px) rotate(3deg); }
+      50%      { transform:translateY(-14px) rotate(-2deg); }
+    }
+    @keyframes floatC {
+      0%,100% { transform:translateY(0px) rotate(0deg); }
+      50%      { transform:translateY(-8px) rotate(2deg); }
+    }
+    .fa { animation: floatA 5s ease-in-out infinite; }
+    .fb { animation: floatB 6.5s ease-in-out infinite; }
+    .fc { animation: floatC 4.5s ease-in-out 1s infinite; }
+
+    /* ─── Orbiting dots behind hero code card ─── */
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .orbit-ring {
+      position:absolute; border-radius:50%;
+      border: 1px dashed rgba(124,109,250,.2);
+      animation: spin 20s linear infinite;
+    }
+
+    /* ─── Pricing tab ─── */
+    .price-tab { transition: all .25s ease; }
+    .price-tab.active {
+      background: rgba(124,109,250,.18);
+      border-color: rgba(124,109,250,.55) !important;
+      color: #e0d9ff !important;
+    }
+
+    /* ─── Stat counter ─── */
+    .stat-num {
+      font-family:'Syne',sans-serif;
+      font-size:2.4rem; font-weight:900;
+      background: linear-gradient(135deg,#c4b9ff,#7c6dfa);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.22,1,.36,1), padding .3s ease; }
+    .faq-answer.open { max-height:200px; padding-bottom:1rem; }
+    .faq-icon { transition: transform .3s ease; }
+    .faq-icon.open { transform:rotate(45deg); }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--void); }
+    ::-webkit-scrollbar-thumb { background:#1e1e2e; border-radius:3px; }
+    ::-webkit-scrollbar-thumb:hover { background:var(--brand); }
+
+    /* ─── Sticky nav ─── */
+    #navbar {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      border-bottom:1px solid transparent;
+      transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+    }
+    #navbar.scrolled {
+      background:rgba(6,6,9,.82);
+      border-color: var(--border);
+      backdrop-filter:blur(20px);
+    }
+
+    /* ─── Floating CTA ─── */
+    @keyframes pulseGlow {
+      0%,100% { box-shadow:0 0 0 0 rgba(124,109,250,.5); }
+      50%      { box-shadow:0 0 0 10px rgba(124,109,250,0); }
+    }
+    .float-cta {
+      animation:pulseGlow 2.5s ease-in-out infinite;
+    }
+
+    /* ─── Toast ─── */
+    @keyframes toastIn {
+      from { transform:translateX(110%); opacity:0; }
+      to   { transform:translateX(0);    opacity:1; }
+    }
+    @keyframes toastOut {
+      from { transform:translateX(0);    opacity:1; }
+      to   { transform:translateX(110%); opacity:0; }
+    }
+    .toast-in  { animation:toastIn  .45s cubic-bezier(.22,1,.36,1) forwards; }
+    .toast-out { animation:toastOut .35s ease forwards; }
+
+    /* ─── Animated border ─── */
+    @keyframes borderGlow {
+      0%,100% { border-color:rgba(124,109,250,.35); }
+      50%      { border-color:rgba(56,189,248,.55); }
+    }
+    .border-animated { animation:borderGlow 4s ease-in-out infinite; }
+
+    /* ─── Background grid ─── */
+    .bg-grid {
+      background-size:48px 48px;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      mask-image:radial-gradient(ellipse 100% 80% at 50% 0%, black 40%, transparent 100%);
     }
   </style>
 </head>
-<body class="selection:bg-blue-100 selection:text-blue-900">
+<body class="relative">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-50 bg-[#FAFAFA]/90 backdrop-blur-md border-b border-line">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-ink shrink-0">
-        <span class="w-8 h-8 rounded-lg bg-ink text-white flex items-center justify-center">
-          <i data-lucide="code-2" class="w-4 h-4"></i>
-        </span>
-        <span>WebCode</span>
+  <!-- Background layers -->
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="fixed inset-0 z-0 bg-grid pointer-events-none" aria-hidden="true"></div>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav id="navbar" aria-label="Điều hướng chính">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 font-heading font-bold text-lg text-white" style="z-index:1">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7c6dfa,#22d3ee);display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="code-2" style="width:18px;height:18px;color:#fff;"></i>
+        </div>
+        <span>WebCode<span style="color:#7c6dfa;">.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
-        <a href="#services" class="hover:text-ink transition-colors whitespace-nowrap">Dịch vụ</a>
-        <a href="#tech" class="hover:text-ink transition-colors whitespace-nowrap">Công nghệ</a>
-        <a href="#calculator" class="hover:text-ink transition-colors whitespace-nowrap">Bảng giá</a>
-        <a href="#workflow" class="hover:text-ink transition-colors whitespace-nowrap">Quy trình</a>
-        <a href="#faq" class="hover:text-ink transition-colors whitespace-nowrap">Hỏi đáp</a>
-      </nav>
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-7" style="font-size:.875rem;font-weight:500;color:var(--muted);">
+        <a href="#services" class="link-underline hover:text-white transition-colors">Dịch vụ</a>
+        <a href="#tech"     class="link-underline hover:text-white transition-colors">Công nghệ</a>
+        <a href="#pricing"  class="link-underline hover:text-white transition-colors">Bảng giá</a>
+        <a href="#workflow" class="link-underline hover:text-white transition-colors">Quy trình</a>
+        <a href="#faq"      class="link-underline hover:text-white transition-colors">Hỏi đáp</a>
+      </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
+      <!-- CTAs -->
+      <div class="flex items-center gap-2.5">
         <a href="https://www.tiktok.com/@supabase_" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs font-semibold text-ink transition-colors whitespace-nowrap">
-          <i data-lucide="music-2" class="w-3.5 h-3.5"></i>
+           class="hidden sm:inline-flex items-center gap-1.5 btn-ghost" style="padding:.55rem 1rem;font-size:.8rem;">
+          <i data-lucide="music-2" style="width:14px;height:14px;color:#f9a8d4;"></i>
           <span>TikTok</span>
         </a>
-        <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Liên hệ Facebook</span>
+        <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:.6rem 1.2rem;font-size:.82rem;">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+          <span>Inbox ngay</span>
         </a>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
+  <main style="position:relative;z-index:1;">
 
-    <!-- HERO -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start hero-enter">
+    <!-- ─── HERO ─── -->
+    <section style="max-width:1280px;margin:0 auto;padding:7rem 1.5rem 5rem;" class="sm:px-8">
+      <div style="display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;" class="lg:grid-cols-2 lg:gap-16">
 
-        <!-- Left: Clear Editorial Copy -->
-        <div class="lg:col-span-7">
-          <p class="text-sm font-semibold text-brand mb-4">
-            Website động &amp; Ứng dụng Android
-          </p>
+        <!-- Left -->
+        <div>
+          <div class="pill mb-6" style="animation:fadeIn .5s ease both;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s infinite;display:inline-block;"></span>
+            Nhận code website theo yêu cầu
+          </div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.15] mb-5">
-            Phát triển website và app Android theo yêu cầu riêng.
+          <h1 class="font-heading" style="font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;font-weight:900;margin-bottom:1.4rem;letter-spacing:-.02em;">
+            Website <span class="g-text">đẹp không cần</span><br>
+            giải thích thêm
           </h1>
 
-          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-8">
-            Nhận lập trình đa ngôn ngữ từ giao diện, hệ thống quản trị đến ứng dụng di động. Chi phí rõ ràng, hỗ trợ đa ngôn ngữ hiển thị miễn phí và bàn giao đầy đủ mã nguồn.
+          <p style="font-size:1.05rem;color:var(--muted);line-height:1.75;max-width:34rem;margin-bottom:2rem;">
+            Mình nhận code website theo ý tưởng của bạn — dùng <strong style="color:var(--text);font-weight:600;">HTML5, CSS3, JavaScript</strong>. Giao diện hiện đại, animation mượt mà, bàn giao file sạch.
           </p>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ink hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap">
-              <i data-lucide="message-square" class="w-4 h-4"></i>
-              <span>Trao đổi qua Facebook</span>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;">
+            <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <i data-lucide="message-square" style="width:18px;height:18px;"></i>
+              Đặt làm qua Facebook
             </a>
-            <a href="#calculator"
-               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-line bg-white hover:bg-slate-50 text-ink font-semibold text-sm sm:text-base transition-colors whitespace-nowrap">
-              <span>Xem bảng giá tham khảo</span>
-              <i data-lucide="arrow-down" class="w-4 h-4 text-muted"></i>
+            <a href="#pricing" class="btn-ghost">
+              <i data-lucide="calculator" style="width:18px;height:18px;color:var(--cyan);"></i>
+              Xem bảng giá
             </a>
           </div>
-        </div>
 
-        <!-- Right: Interactive Deliverable Preview (No fake code/stats) -->
-        <div class="lg:col-span-5">
-          <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-sm">
-            <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 mb-5" role="tablist" aria-label="Loại sản phẩm">
-              <button type="button" data-tab="web" role="tab" aria-selected="true"
-                      class="scope-tab flex-1 py-2 px-3 rounded-lg bg-white text-ink shadow-sm text-xs font-semibold transition-all cursor-pointer">
-                Website động
-              </button>
-              <button type="button" data-tab="android" role="tab" aria-selected="false"
-                      class="scope-tab flex-1 py-2 px-3 rounded-lg text-muted hover:text-ink text-xs font-semibold transition-all cursor-pointer">
-                App Android
-              </button>
-              <button type="button" data-tab="landing" role="tab" aria-selected="false"
-                      class="scope-tab flex-1 py-2 px-3 rounded-lg text-muted hover:text-ink text-xs font-semibold transition-all cursor-pointer">
-                Landing Page
-              </button>
+          <!-- Social proof row -->
+          <div style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:.875rem;">
+            <div style="display:flex;">
+              <div style="width:32px;height:32px;border-radius:50%;border:2px solid var(--surface);background:linear-gradient(135deg,#7c6dfa,#22d3ee);margin-right:-10px;"></div>
+              <div style="width:32px;height:32px;border-radius:50%;border:2px solid var(--surface);background:linear-gradient(135deg,#f9a8d4,#c084fc);margin-right:-10px;"></div>
+              <div style="width:32px;height:32px;border-radius:50%;border:2px solid var(--surface);background:linear-gradient(135deg,#34d399,#38bdf8);"></div>
             </div>
-
-            <div id="scope-panel" class="panel-active space-y-4">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SERVICES (Clean Editorial List with Dividers) -->
-    <section id="services" class="border-t border-line bg-white">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div class="lg:col-span-4">
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Dịch vụ cung cấp</h2>
-            <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
-              Tập trung vào các sản phẩm thực tế, dễ bảo trì và phù hợp với ngân sách của cá nhân hoặc cửa hàng.
-            </p>
-          </div>
-
-          <div class="lg:col-span-8 divide-y divide-line border-t border-b border-line">
-            <div class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div>
-                <h3 class="text-lg font-bold text-ink">Website động &amp; Hệ thống quản trị</h3>
-                <p class="text-sm text-muted mt-1.5 max-w-xl leading-relaxed">
-                  Phát triển website có cơ sở dữ liệu, đăng nhập, phân quyền, trang Admin quản lý nội dung hoặc đơn hàng và kết nối API theo nghiệp vụ riêng.
-                </p>
-              </div>
-              <span class="text-sm font-semibold text-brand shrink-0 whitespace-nowrap">Từ 1.500.000đ</span>
-            </div>
-
-            <div class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div>
-                <h3 class="text-lg font-bold text-ink">Ứng dụng Android</h3>
-                <p class="text-sm text-muted mt-1.5 max-w-xl leading-relaxed">
-                  Lập trình app Android bằng Kotlin, Java, Flutter hoặc React Native. Hỗ trợ kết nối REST API, cơ sở dữ liệu thời gian thực và xuất file APK/AAB.
-                </p>
-              </div>
-              <span class="text-sm font-semibold text-brand shrink-0 whitespace-nowrap">Từ 3.500.000đ</span>
-            </div>
-
-            <div class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div>
-                <h3 class="text-lg font-bold text-ink">Landing Page &amp; Trang giới thiệu</h3>
-                <p class="text-sm text-muted mt-1.5 max-w-xl leading-relaxed">
-                  Trang giới thiệu sản phẩm, dịch vụ hoặc hồ sơ cá nhân với bố cục gọn gàng, hiệu ứng chuyển động mượt và hiển thị tốt trên mọi màn hình.
-                </p>
-              </div>
-              <span class="text-sm font-semibold text-brand shrink-0 whitespace-nowrap">Từ 500.000đ</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TECH STACK -->
-    <section id="tech" class="border-t border-line">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <div class="max-w-2xl mb-10">
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Ngôn ngữ &amp; công nghệ hỗ trợ</h2>
-          <p class="text-sm sm:text-base text-muted mt-2">
-            Bạn có thể chọn trước công nghệ muốn dùng hoặc trao đổi để chọn giải pháp phù hợp nhất.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-white border border-line rounded-xl p-5">
-            <h3 class="font-bold text-sm text-ink mb-2">Giao diện (Frontend)</h3>
-            <p class="text-sm text-muted leading-relaxed">HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue, Tailwind CSS.</p>
-          </div>
-          <div class="bg-white border border-line rounded-xl p-5">
-            <h3 class="font-bold text-sm text-ink mb-2">Xử lý (Backend)</h3>
-            <p class="text-sm text-muted leading-relaxed">Node.js (Express, NestJS), Python (FastAPI, Django), PHP (Laravel), Java.</p>
-          </div>
-          <div class="bg-white border border-line rounded-xl p-5">
-            <h3 class="font-bold text-sm text-ink mb-2">Di động (Android)</h3>
-            <p class="text-sm text-muted leading-relaxed">Kotlin, Java Android Native, Flutter, React Native, đóng gói APK/AAB.</p>
-          </div>
-          <div class="bg-white border border-line rounded-xl p-5">
-            <h3 class="font-bold text-sm text-ink mb-2">Cơ sở dữ liệu</h3>
-            <p class="text-sm text-muted leading-relaxed">PostgreSQL, MySQL, MongoDB, Supabase, Firebase, RESTful API.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING CALCULATOR -->
-    <section id="calculator" class="border-t border-line bg-white">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <div class="mb-10">
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">Ước tính chi phí</h2>
-          <p class="text-sm sm:text-base text-muted mt-2">
-            Chọn loại sản phẩm và các phần mở rộng bên dưới để xem mức giá tham khảo.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left: Controls -->
-          <div class="lg:col-span-7 space-y-7">
             <div>
-              <label class="block text-sm font-semibold text-ink mb-3">1. Chọn loại sản phẩm</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="type-selector">
-                <button type="button" data-price="500000" data-name="Landing Page"
-                        class="calc-type-btn cursor-pointer p-4 rounded-xl border-2 border-brand bg-blue-50/60 text-left transition-all">
-                  <div class="font-bold text-sm text-ink">Landing Page</div>
-                  <div class="text-xs font-medium text-brand mt-1">Từ 500.000đ</div>
-                </button>
-                <button type="button" data-price="1500000" data-name="Website Động"
-                        class="calc-type-btn cursor-pointer p-4 rounded-xl border border-line bg-white hover:border-slate-300 text-left transition-all">
-                  <div class="font-bold text-sm text-ink">Website Động</div>
-                  <div class="text-xs text-muted mt-1">Từ 1.500.000đ</div>
-                </button>
-                <button type="button" data-price="3500000" data-name="Ứng dụng Android"
-                        class="calc-type-btn cursor-pointer p-4 rounded-xl border border-line bg-white hover:border-slate-300 text-left transition-all">
-                  <div class="font-bold text-sm text-ink">App Android</div>
-                  <div class="text-xs text-muted mt-1">Từ 3.500.000đ</div>
-                </button>
-              </div>
+              <p style="font-size:.82rem;font-weight:600;color:var(--text);">Phản hồi trong vòng 15 phút</p>
+              <p style="font-size:.75rem;color:var(--muted);">Nhắn Facebook hoặc TikTok</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Code mockup visual -->
+        <div style="position:relative;display:flex;justify-content:center;align-items:center;">
+
+          <!-- Orbit rings -->
+          <div class="orbit-ring" style="width:380px;height:380px;top:50%;left:50%;margin:-190px 0 0 -190px;"></div>
+          <div class="orbit-ring" style="width:280px;height:280px;top:50%;left:50%;margin:-140px 0 0 -140px;animation-direction:reverse;animation-duration:14s;"></div>
+
+          <!-- Main card -->
+          <div class="card border-animated" style="width:100%;max-width:420px;padding:1.75rem;position:relative;z-index:2;">
+            <!-- Window chrome -->
+            <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
+              <div style="width:12px;height:12px;border-radius:50%;background:#ff5f57;"></div>
+              <div style="width:12px;height:12px;border-radius:50%;background:#febc2e;"></div>
+              <div style="width:12px;height:12px;border-radius:50%;background:#28c840;"></div>
+              <span style="margin-left:.5rem;font-size:.72rem;color:var(--muted);font-family:monospace;">index.html</span>
             </div>
 
+            <!-- Code snippet styled -->
+            <div style="font-family:monospace;font-size:.78rem;line-height:1.9;color:#8b8b9e;">
+              <div><span style="color:#818cf8;">&lt;section</span> <span style="color:#34d399;">class=</span><span style="color:#fbbf24;">"hero"</span><span style="color:#818cf8;">&gt;</span></div>
+              <div style="padding-left:1.2rem;"><span style="color:#818cf8;">&lt;h1</span> <span style="color:#34d399;">class=</span><span style="color:#fbbf24;">"animate-in"</span><span style="color:#818cf8;">&gt;</span></div>
+              <div style="padding-left:2.4rem;color:#f0eeff;">Website siêu đẹp 🚀</div>
+              <div style="padding-left:1.2rem;"><span style="color:#818cf8;">&lt;/h1&gt;</span></div>
+              <div style="padding-left:1.2rem;"><span style="color:#818cf8;">&lt;p</span> <span style="color:#34d399;">class=</span><span style="color:#fbbf24;">"fade-up"</span><span style="color:#818cf8;">&gt;</span></div>
+              <div style="padding-left:2.4rem;color:#94a3b8;">Nhận code theo yêu cầu</div>
+              <div style="padding-left:1.2rem;"><span style="color:#818cf8;">&lt;/p&gt;</span></div>
+              <div><span style="color:#818cf8;">&lt;/section&gt;</span></div>
+            </div>
+
+            <!-- Result preview bar -->
+            <div style="margin-top:1.25rem;padding:.75rem 1rem;background:rgba(124,109,250,.08);border-radius:.75rem;border:1px solid rgba(124,109,250,.2);">
+              <div style="font-size:.72rem;color:var(--muted);margin-bottom:.4rem;">Preview →</div>
+              <div style="height:6px;border-radius:3px;background:linear-gradient(90deg,#7c6dfa,#22d3ee);margin-bottom:.4rem;"></div>
+              <div style="height:4px;border-radius:3px;background:rgba(255,255,255,.08);width:70%;margin-bottom:.4rem;"></div>
+              <div style="height:4px;border-radius:3px;background:rgba(255,255,255,.06);width:50%;"></div>
+            </div>
+          </div>
+
+          <!-- Floating tags -->
+          <div class="fa" style="position:absolute;top:4%;right:3%;padding:.5rem .9rem;background:rgba(13,13,20,.9);border:1px solid rgba(52,211,153,.3);border-radius:.75rem;font-size:.75rem;font-weight:700;color:#34d399;z-index:3;">HTML5</div>
+          <div class="fb" style="position:absolute;bottom:8%;right:5%;padding:.5rem .9rem;background:rgba(13,13,20,.9);border:1px solid rgba(56,189,248,.3);border-radius:.75rem;font-size:.75rem;font-weight:700;color:#38bdf8;z-index:3;">CSS3</div>
+          <div class="fc" style="position:absolute;bottom:14%;left:0%;padding:.5rem .9rem;background:rgba(13,13,20,.9);border:1px solid rgba(249,168,36,.3);border-radius:.75rem;font-size:.75rem;font-weight:700;color:#fbbf24;z-index:3;">JavaScript</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section id="services" style="max-width:1280px;margin:0 auto;padding:5rem 1.5rem;" class="sm:px-8">
+      <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+        <div class="pill" style="margin-bottom:1rem;">Dịch Vụ</div>
+        <h2 class="font-heading" style="font-size:clamp(1.8rem,4vw,2.75rem);font-weight:800;letter-spacing:-.02em;">Mình nhận code những gì?</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+
+        <div class="card reveal" style="padding:2rem;">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(124,109,250,.12);border:1px solid rgba(124,109,250,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+            <i data-lucide="layout-template" style="width:22px;height:22px;color:#a78bfa;"></i>
+          </div>
+          <h3 class="font-heading" style="font-size:1.15rem;font-weight:700;margin-bottom:.6rem;">Landing Page</h3>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;">Trang giới thiệu sản phẩm, dịch vụ hay cá nhân (portfolio, bio link). Có animation, thiết kế tươm tất.</p>
+          <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
+             style="font-size:.82rem;font-weight:700;color:#a78bfa;display:inline-flex;align-items:center;gap:.35rem;" class="link-underline">
+            Hỏi giá <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+        </div>
+
+        <div class="card reveal" style="padding:2rem;">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+            <i data-lucide="globe" style="width:22px;height:22px;color:#22d3ee;"></i>
+          </div>
+          <h3 class="font-heading" style="font-size:1.15rem;font-weight:700;margin-bottom:.6rem;">Website Giới Thiệu</h3>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;">Website nhiều trang cho shop, nhóm, cửa hàng nhỏ. Có menu, thông tin, form liên hệ, mobile-friendly.</p>
+          <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
+             style="font-size:.82rem;font-weight:700;color:#22d3ee;display:inline-flex;align-items:center;gap:.35rem;" class="link-underline">
+            Hỏi giá <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+        </div>
+
+        <div class="card reveal" style="padding:2rem;">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.22);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+            <i data-lucide="shopping-bag" style="width:22px;height:22px;color:#34d399;"></i>
+          </div>
+          <h3 class="font-heading" style="font-size:1.15rem;font-weight:700;margin-bottom:.6rem;">Web Bán Hàng / Theo Yêu Cầu</h3>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;">Trưng bày sản phẩm, giỏ hàng, tính tiền, form đặt hàng... Làm theo đúng ý tưởng bạn muốn.</p>
+          <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
+             style="font-size:.82rem;font-weight:700;color:#34d399;display:inline-flex;align-items:center;gap:.35rem;" class="link-underline">
+            Hỏi giá <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── TECH ─── -->
+    <section id="tech" style="border-top:1px solid var(--border);padding:5rem 1.5rem;" class="sm:px-8">
+      <div style="max-width:1280px;margin:0 auto;">
+        <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+          <div class="pill" style="margin-bottom:1rem;">Công Nghệ</div>
+          <h2 class="font-heading" style="font-size:clamp(1.8rem,4vw,2.75rem);font-weight:800;letter-spacing:-.02em;">Code bằng <span class="g-text">thuần HTML · CSS · JS</span></h2>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;">
+          <div class="card reveal" style="padding:1.75rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:.75rem;">🟠</div>
+            <div class="font-heading" style="font-size:1.1rem;font-weight:800;color:#fb923c;margin-bottom:.4rem;">HTML5</div>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Cấu trúc rõ ràng, chuẩn ngữ nghĩa, dễ chỉnh sau này.</p>
+          </div>
+          <div class="card reveal" style="padding:1.75rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:.75rem;">🔵</div>
+            <div class="font-heading" style="font-size:1.1rem;font-weight:800;color:#38bdf8;margin-bottom:.4rem;">CSS3 & Animation</div>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Hiệu ứng mượt, hover tinh tế, giao diện hiện đại theo trend.</p>
+          </div>
+          <div class="card reveal" style="padding:1.75rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:.75rem;">🟡</div>
+            <div class="font-heading" style="font-size:1.1rem;font-weight:800;color:#fbbf24;margin-bottom:.4rem;">JavaScript ES6+</div>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Scroll reveal, tabs, calculator, slider, modal — tương tác thực.</p>
+          </div>
+          <div class="card reveal" style="padding:1.75rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:.75rem;">🟣</div>
+            <div class="font-heading" style="font-size:1.1rem;font-weight:800;color:#a78bfa;margin-bottom:.4rem;">Tailwind CSS</div>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Responsive hoàn hảo trên mọi màn hình — điện thoại, tablet, desktop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PRICING CALCULATOR ─── -->
+    <section id="pricing" style="border-top:1px solid var(--border);padding:5rem 1.5rem;" class="sm:px-8">
+      <div style="max-width:900px;margin:0 auto;">
+        <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+          <div class="pill" style="margin-bottom:1rem;">Báo Giá Tham Khảo</div>
+          <h2 class="font-heading" style="font-size:clamp(1.8rem,4vw,2.75rem);font-weight:800;letter-spacing:-.02em;">Ước Tính Chi Phí</h2>
+          <p style="color:var(--muted);font-size:.9rem;margin-top:.6rem;">Giá cuối thương lượng tùy độ phức tạp — nhắn mình để báo giá chính xác</p>
+        </div>
+
+        <div class="card reveal border-animated" style="padding:2.5rem;">
+          <div style="display:grid;grid-template-columns:1fr;gap:2rem;" class="lg:grid-cols-2 lg:gap-10">
+
+            <!-- Selectors -->
             <div>
-              <label class="block text-sm font-semibold text-ink mb-3">2. Tính năng bổ sung (tùy chọn)</label>
-              <div class="space-y-2.5">
-                <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-line hover:bg-slate-50 cursor-pointer transition-colors">
-                  <span class="flex items-center gap-3">
-                    <input type="checkbox" class="calc-addon w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand" data-price="300000" data-name="Trang quản trị Admin">
-                    <span class="text-sm text-ink font-medium">Trang quản trị Admin</span>
-                  </span>
-                  <span class="text-xs font-semibold text-muted">+300.000đ</span>
-                </label>
+              <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.85rem;">1. Loại website</p>
+              <div style="display:flex;flex-direction:column;gap:.6rem;" id="type-sel">
+                <button type="button" data-price="1200000" data-name="Landing Page"
+                  class="price-tab active" style="padding:1rem 1.25rem;border:1px solid rgba(124,109,250,.55);border-radius:.875rem;background:rgba(124,109,250,.18);color:#e0d9ff;text-align:left;cursor:pointer;width:100%;">
+                  <div style="font-weight:700;font-size:.9rem;">Landing Page</div>
+                  <div style="font-size:.78rem;color:#a78bfa;margin-top:.15rem;">Từ 1.200.000đ</div>
+                </button>
+                <button type="button" data-price="2200000" data-name="Web Giới Thiệu"
+                  class="price-tab" style="padding:1rem 1.25rem;border:1px solid var(--border);border-radius:.875rem;background:transparent;color:var(--muted);text-align:left;cursor:pointer;width:100%;">
+                  <div style="font-weight:700;font-size:.9rem;">Web Giới Thiệu</div>
+                  <div style="font-size:.78rem;margin-top:.15rem;">Từ 2.200.000đ</div>
+                </button>
+                <button type="button" data-price="3900000" data-name="Web Bán Hàng"
+                  class="price-tab" style="padding:1rem 1.25rem;border:1px solid var(--border);border-radius:.875rem;background:transparent;color:var(--muted);text-align:left;cursor:pointer;width:100%;">
+                  <div style="font-weight:700;font-size:.9rem;">Web Bán Hàng / Theo Yêu Cầu</div>
+                  <div style="font-size:.78rem;margin-top:.15rem;">Từ 3.900.000đ</div>
+                </button>
+              </div>
 
-                <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-line hover:bg-slate-50 cursor-pointer transition-colors">
-                  <span class="flex items-center gap-3">
-                    <input type="checkbox" class="calc-addon w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand" data-price="250000" data-name="Tích hợp API / Thanh toán">
-                    <span class="text-sm text-ink font-medium">Tích hợp API / Thanh toán</span>
-                  </span>
-                  <span class="text-xs font-semibold text-muted">+250.000đ</span>
+              <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:1.75rem;margin-bottom:.85rem;">2. Thêm tính năng (nếu cần)</p>
+              <div style="display:flex;flex-direction:column;gap:.6rem;" id="addon-sel">
+                <label style="display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:.75rem;cursor:pointer;font-size:.84rem;">
+                  <input type="checkbox" class="addon-chk" data-price="300000" data-name="Animation nâng cao" style="accent-color:var(--brand);width:16px;height:16px;">
+                  <span>Animation hiệu ứng nâng cao <span style="color:var(--brand);font-weight:700;">+300k</span></span>
                 </label>
-
-                <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 cursor-pointer transition-colors">
-                  <span class="flex items-center gap-3">
-                    <input type="checkbox" checked class="calc-addon w-4 h-4 rounded border-emerald-400 text-emerald-600 focus:ring-emerald-500" data-price="0" data-name="Hỗ trợ đa ngôn ngữ">
-                    <span class="text-sm text-ink font-medium">Hỗ trợ đa ngôn ngữ hiển thị</span>
-                  </span>
-                  <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold">FREE</span>
+                <label style="display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:.75rem;cursor:pointer;font-size:.84rem;">
+                  <input type="checkbox" class="addon-chk" data-price="300000" data-name="Form gửi Telegram" style="accent-color:var(--brand);width:16px;height:16px;">
+                  <span>Form đặt hàng → gửi về Telegram <span style="color:var(--brand);font-weight:700;">+300k</span></span>
                 </label>
-
-                <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-line hover:bg-slate-50 cursor-pointer transition-colors">
-                  <span class="flex items-center gap-3">
-                    <input type="checkbox" class="calc-addon w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand" data-price="400000" data-name="Deploy Server + Phí Domain">
-                    <span class="text-sm text-ink font-medium">Deploy Server + Phí tên miền (Domain)</span>
-                  </span>
-                  <span class="text-xs font-semibold text-muted">+400.000đ</span>
+                <label style="display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:.75rem;cursor:pointer;font-size:.84rem;">
+                  <input type="checkbox" class="addon-chk" data-price="250000" data-name="Deploy Vercel/GitHub" style="accent-color:var(--brand);width:16px;height:16px;">
+                  <span>Hỗ trợ đưa lên mạng (Vercel / GitHub Pages) <span style="color:var(--brand);font-weight:700;">+250k</span></span>
                 </label>
               </div>
             </div>
-          </div>
 
-          <!-- Right: High-Contrast Summary Card -->
-          <div class="lg:col-span-5 bg-ink text-white rounded-2xl p-6 sm:p-7">
-            <div class="text-xs font-medium text-slate-400 mb-1">Chi phí dự kiến</div>
-            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mb-1" id="total-price-display">500.000đ</div>
-            <p class="text-xs text-slate-400 mb-6">Mức giá tham khảo, có thể trao đổi tùy theo yêu cầu cụ thể.</p>
+            <!-- Summary -->
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;">
+              <div style="padding:1.75rem;background:rgba(124,109,250,.06);border:1px solid rgba(124,109,250,.2);border-radius:1rem;">
+                <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem;">Dự toán</p>
+                <div id="total-price" class="font-heading" style="font-size:2.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,#c4b9ff,#7c6dfa);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.35rem;">1.200.000đ</div>
+                <p style="font-size:.78rem;color:var(--muted);">Trọn gói · Thương lượng được</p>
 
-            <div class="space-y-2.5 text-xs sm:text-sm border-t border-slate-800 pt-4 mb-6" id="summary-items">
-              <div class="flex justify-between font-medium">
-                <span>Landing Page</span>
-                <span>500.000đ</span>
+                <div id="summary-list" style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.4rem;font-size:.8rem;">
+                  <div style="display:flex;justify-content:space-between;color:var(--text);">
+                    <span id="base-name">Landing Page</span>
+                    <span style="color:var(--muted);">cơ bản</span>
+                  </div>
+                </div>
               </div>
-              <div class="flex justify-between text-emerald-400">
-                <span>+ Hỗ trợ đa ngôn ngữ</span>
-                <span>Miễn phí</span>
+
+              <div>
+                <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;">
+                  <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+                  Nhắn tin & Chốt giá
+                </a>
+                <a href="https://www.tiktok.com/@supabase_" target="_blank" rel="noopener noreferrer"
+                   style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.75rem;padding:.8rem;border:1px solid var(--border);border-radius:.875rem;font-size:.82rem;font-weight:600;color:var(--muted);">
+                  <i data-lucide="music-2" style="width:16px;height:16px;color:#f9a8d4;"></i>
+                  Hoặc nhắn qua TikTok
+                </a>
               </div>
             </div>
 
-            <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-               class="w-full py-3.5 px-4 rounded-xl bg-brand hover:bg-blue-500 text-white font-semibold text-sm text-center transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Trao đổi qua Facebook</span>
-            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WORKFLOW -->
-    <section id="workflow" class="border-t border-line">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-10">Quy trình làm việc</h2>
+    <!-- ─── WORKFLOW ─── -->
+    <section id="workflow" style="border-top:1px solid var(--border);padding:5rem 1.5rem;" class="sm:px-8">
+      <div style="max-width:1280px;margin:0 auto;">
+        <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+          <div class="pill" style="margin-bottom:1rem;">Quy Trình</div>
+          <h2 class="font-heading" style="font-size:clamp(1.8rem,4vw,2.75rem);font-weight:800;letter-spacing:-.02em;">4 bước từ ý tưởng → website</h2>
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="border-t-2 border-ink pt-4">
-            <div class="text-xs font-bold text-brand mb-1.5">Bước 1</div>
-            <h3 class="font-bold text-base text-ink mb-1.5">Tiếp nhận yêu cầu</h3>
-            <p class="text-sm text-muted leading-relaxed">Trao đổi mục đích sử dụng, tính năng cần có và ngôn ngữ lập trình mong muốn.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;position:relative;">
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#7c6dfa;margin-bottom:1rem;">01</div>
+            <h3 class="font-heading" style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">Trao đổi yêu cầu</h3>
+            <p style="font-size:.84rem;color:var(--muted);line-height:1.65;">Nhắn Facebook hoặc TikTok, gửi mẫu hoặc mô tả ý tưởng web bạn muốn.</p>
           </div>
-          <div class="border-t-2 border-line pt-4">
-            <div class="text-xs font-bold text-muted mb-1.5">Bước 2</div>
-            <h3 class="font-bold text-base text-ink mb-1.5">Báo giá &amp; Thời gian</h3>
-            <p class="text-sm text-muted leading-relaxed">Thống nhất chi phí và lịch bàn giao cụ thể trước khi bắt tay vào thực hiện.</p>
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#22d3ee;margin-bottom:1rem;">02</div>
+            <h3 class="font-heading" style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">Báo giá & chốt</h3>
+            <p style="font-size:.84rem;color:var(--muted);line-height:1.65;">Thống nhất chi phí và timeline. Bắt đầu code sau khi đã đồng ý.</p>
           </div>
-          <div class="border-t-2 border-line pt-4">
-            <div class="text-xs font-bold text-muted mb-1.5">Bước 3</div>
-            <h3 class="font-bold text-base text-ink mb-1.5">Lập trình &amp; Kiểm thử</h3>
-            <p class="text-sm text-muted leading-relaxed">Gửi bản chạy thử để bạn kiểm tra giao diện và chức năng, điều chỉnh nếu cần.</p>
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#34d399;margin-bottom:1rem;">03</div>
+            <h3 class="font-heading" style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">Code & xem trước</h3>
+            <p style="font-size:.84rem;color:var(--muted);line-height:1.65;">Mình code và gửi link xem thử. Chỉnh sửa đến khi bạn ưng ý.</p>
           </div>
-          <div class="border-t-2 border-line pt-4">
-            <div class="text-xs font-bold text-muted mb-1.5">Bước 4</div>
-            <h3 class="font-bold text-base text-ink mb-1.5">Bàn giao mã nguồn</h3>
-            <p class="text-sm text-muted leading-relaxed">Gửi đầy đủ source code, file APK/AAB (nếu làm Android) và hướng dẫn cài đặt.</p>
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#f9a8d4;margin-bottom:1rem;">04</div>
+            <h3 class="font-heading" style="font-size:1.05rem;font-weight:700;margin-bottom:.5rem;">Bàn giao source code</h3>
+            <p style="font-size:.84rem;color:var(--muted);line-height:1.65;">Giao toàn bộ file HTML/CSS/JS sạch và hỗ trợ đưa lên mạng nếu cần.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="border-t border-line bg-white">
-      <div class="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink mb-8">Câu hỏi thường gặp</h2>
+    <!-- ─── FAQ ─── -->
+    <section id="faq" style="border-top:1px solid var(--border);padding:5rem 1.5rem;" class="sm:px-8">
+      <div style="max-width:720px;margin:0 auto;">
+        <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+          <div class="pill" style="margin-bottom:1rem;">Hỏi Đáp</div>
+          <h2 class="font-heading" style="font-size:clamp(1.8rem,4vw,2.75rem);font-weight:800;letter-spacing:-.02em;">Câu hỏi thường gặp</h2>
+        </div>
 
-        <div class="divide-y divide-line border-t border-b border-line">
-          <div>
-            <button type="button" class="faq-btn cursor-pointer w-full py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-ink">
-              <span>Có nhận làm theo ngôn ngữ lập trình chỉ định không?</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden pb-4 text-sm text-muted leading-relaxed">
-              Có. Bạn có thể yêu cầu cụ thể ngôn ngữ hoặc framework (React, Next.js, Node.js, Python, PHP, Kotlin, Java, Flutter) tùy theo nhu cầu.
+        <div class="reveal" style="display:flex;flex-direction:column;gap:.75rem;" id="faq-list">
+          <div class="card faq-item" style="padding:0;overflow:hidden;cursor:pointer;">
+            <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;user-select:none;">
+              <span style="font-weight:600;font-size:.95rem;">Làm một website mất bao lâu?</span>
+              <i data-lucide="plus" class="faq-icon" style="width:18px;height:18px;color:var(--muted);flex-shrink:0;"></i>
+            </div>
+            <div class="faq-answer" style="padding:0 1.5rem;">
+              <p style="font-size:.86rem;color:var(--muted);line-height:1.7;padding-bottom:1.25rem;">Thường từ 2–5 ngày tùy độ phức tạp và số lượng animation bạn yêu cầu. Landing page đơn giản có thể xong trong 1–2 ngày.</p>
             </div>
           </div>
 
-          <div>
-            <button type="button" class="faq-btn cursor-pointer w-full py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-ink">
-              <span>Tính năng đa ngôn ngữ có tính thêm phí không?</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden pb-4 text-sm text-muted leading-relaxed">
-              Không. Hỗ trợ đa ngôn ngữ hiển thị (ví dụ Tiếng Việt / Tiếng Anh) được tích hợp miễn phí.
+          <div class="card faq-item" style="padding:0;overflow:hidden;cursor:pointer;">
+            <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;user-select:none;">
+              <span style="font-weight:600;font-size:.95rem;">Mình nhận toàn bộ source code không?</span>
+              <i data-lucide="plus" class="faq-icon" style="width:18px;height:18px;color:var(--muted);flex-shrink:0;"></i>
+            </div>
+            <div class="faq-answer" style="padding:0 1.5rem;">
+              <p style="font-size:.86rem;color:var(--muted);line-height:1.7;padding-bottom:1.25rem;">Có. Sau khi thanh toán mình bàn giao đầy đủ file HTML, CSS, JS. Toàn quyền sử dụng và chỉnh sửa.</p>
             </div>
           </div>
 
-          <div>
-            <button type="button" class="faq-btn cursor-pointer w-full py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-ink">
-              <span>App Android có bàn giao cả file APK và mã nguồn không?</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden pb-4 text-sm text-muted leading-relaxed">
-              Có. Bạn nhận đầy đủ bộ mã nguồn (source code) cùng file cài đặt APK/AAB và hướng dẫn chạy.
+          <div class="card faq-item" style="padding:0;overflow:hidden;cursor:pointer;">
+            <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;user-select:none;">
+              <span style="font-weight:600;font-size:.95rem;">Chưa có tên miền hay hosting thì sao?</span>
+              <i data-lucide="plus" class="faq-icon" style="width:18px;height:18px;color:var(--muted);flex-shrink:0;"></i>
+            </div>
+            <div class="faq-answer" style="padding:0 1.5rem;">
+              <p style="font-size:.86rem;color:var(--muted);line-height:1.7;padding-bottom:1.25rem;">Mình hỗ trợ đưa web lên miễn phí qua GitHub Pages hoặc Vercel. Nếu cần tên miền riêng thì mình tư vấn thêm.</p>
             </div>
           </div>
 
-          <div>
-            <button type="button" class="faq-btn cursor-pointer w-full py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-semibold text-ink">
-              <span>Thời gian hoàn thành một dự án là bao lâu?</span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0 transition-transform duration-200"></i>
-            </button>
-            <div class="faq-content hidden pb-4 text-sm text-muted leading-relaxed">
-              Thông thường từ 1–3 ngày cho Landing Page, 3–7 ngày cho Website động và 5–14 ngày cho ứng dụng Android tùy độ phức tạp.
+          <div class="card faq-item" style="padding:0;overflow:hidden;cursor:pointer;">
+            <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;user-select:none;">
+              <span style="font-weight:600;font-size:.95rem;">Cần thay đổi nội dung sau khi nhận bàn giao?</span>
+              <i data-lucide="plus" class="faq-icon" style="width:18px;height:18px;color:var(--muted);flex-shrink:0;"></i>
+            </div>
+            <div class="faq-answer" style="padding:0 1.5rem;">
+              <p style="font-size:.86rem;color:var(--muted);line-height:1.7;padding-bottom:1.25rem;">Mình hỗ trợ 1–2 lần sửa nhỏ miễn phí sau bàn giao. Chỉnh lớn hoặc thêm tính năng mới sẽ tính thêm chi phí hợp lý.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CTA SECTION ─── -->
+    <section style="border-top:1px solid var(--border);padding:6rem 1.5rem;" class="sm:px-8">
+      <div style="max-width:720px;margin:0 auto;text-align:center;" class="reveal">
+        <h2 class="font-heading" style="font-size:clamp(2rem,5vw,3.25rem);font-weight:900;letter-spacing:-.025em;margin-bottom:1.25rem;line-height:1.1;">
+          Nhắn mình ngay —<br><span class="g-text-2">mình phản hồi nhanh lắm</span>
+        </h2>
+        <p style="color:var(--muted);font-size:1rem;line-height:1.7;max-width:460px;margin:0 auto 2.5rem;">
+          Có ý tưởng hoặc mẫu web muốn làm? Cứ nhắn thẳng qua Facebook hoặc TikTok, mình tư vấn miễn phí.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:1rem;padding:1rem 2rem;">
+            <i data-lucide="message-square" style="width:20px;height:20px;"></i>
+            Facebook · tralaledo.cs
+          </a>
+          <a href="https://www.tiktok.com/@supabase_" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="font-size:1rem;padding:1rem 2rem;">
+            <i data-lucide="music-2" style="width:20px;height:20px;color:#f9a8d4;"></i>
+            TikTok · @supabase_
+          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-line bg-[#FAFAFA]">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div>
-        <div class="font-bold text-base text-ink">WebCode</div>
-        <p class="text-xs sm:text-sm text-muted mt-1">Phát triển Website động &amp; Ứng dụng Android theo yêu cầu.</p>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs font-semibold text-ink transition-colors whitespace-nowrap">
-          <i data-lucide="facebook" class="w-4 h-4 text-brand"></i>
-          <span>facebook.com/tralaledo.cs</span>
-        </a>
-        <a href="https://www.tiktok.com/@supabase_" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-white hover:bg-slate-50 text-xs font-semibold text-ink transition-colors whitespace-nowrap">
-          <i data-lucide="music-2" class="w-4 h-4"></i>
-          <span>tiktok.com/@supabase_</span>
-        </a>
+  <!-- ─── FOOTER ─── -->
+  <footer style="border-top:1px solid var(--border);padding:2.5rem 1.5rem;" class="sm:px-8">
+    <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <span class="font-heading" style="font-weight:700;color:var(--muted);font-size:.9rem;">© 2026 WebCode — HTML5 · CSS3 · JavaScript</span>
+      <div style="display:flex;gap:1.5rem;font-size:.82rem;color:var(--muted);">
+        <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer" style="color:var(--muted);" class="link-underline hover:text-white">Facebook</a>
+        <a href="https://www.tiktok.com/@supabase_" target="_blank" rel="noopener noreferrer" style="color:var(--muted);" class="link-underline hover:text-white">TikTok</a>
       </div>
     </div>
   </footer>
 
+  <!-- ─── Floating CTA Button ─── -->
+  <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
+     class="float-cta" aria-label="Nhắn tin qua Facebook"
+     style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#7c6dfa,#22d3ee);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -6px rgba(124,109,250,.6);transition:transform .25s ease;">
+    <i data-lucide="message-circle" style="width:24px;height:24px;color:#fff;"></i>
+  </a>
+
+  <!-- ─── Toast Notifications ─── -->
+  <div id="toast-container" style="position:fixed;bottom:5.5rem;right:1.5rem;z-index:998;display:flex;flex-direction:column;gap:.6rem;pointer-events:none;"></div>
+
   <script>
     lucide.createIcons();
 
-    // Hero Interactive Scope Switcher
-    const scopeData = {
-      web: {
-        title: 'Website động (Full-Stack)',
-        price: 'Từ 1.500.000đ',
-        stack: 'React / Next.js · Node.js / Python / PHP · SQL',
-        items: [
-          'Giao diện responsive trên máy tính và điện thoại',
-          'Kết nối cơ sở dữ liệu, đăng nhập & phân quyền',
-          'Hỗ trợ đa ngôn ngữ hiển thị (Miễn phí)',
-          'Bàn giao đầy đủ mã nguồn & hướng dẫn chạy',
-        ],
-      },
-      android: {
-        title: 'Ứng dụng Android',
-        price: 'Từ 3.500.000đ',
-        stack: 'Kotlin / Java / Flutter / React Native',
-        items: [
-          'Thiết kế giao diện chuẩn Material trên Android',
-          'Kết nối REST API, Firebase hoặc Supabase',
-          'Hỗ trợ đa ngôn ngữ hiển thị (Miễn phí)',
-          'Bàn giao source code + file build APK / AAB',
-        ],
-      },
-      landing: {
-        title: 'Landing Page / Giới thiệu',
-        price: 'Từ 500.000đ',
-        stack: 'HTML5 · CSS3 / Tailwind · JavaScript',
-        items: [
-          'Bố cục rõ ràng, tập trung nội dung cần truyền tải',
-          'Hiệu ứng chuyển động mượt mà, không giật lag',
-          'Hỗ trợ đa ngôn ngữ hiển thị (Miễn phí)',
-          'Hỗ trợ đưa lên GitHub Pages / Vercel miễn phí',
-        ],
-      },
-    };
+    /* ── Navbar scroll ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    }, { passive: true });
 
-    const scopePanel = document.getElementById('scope-panel');
-    const scopeTabs = document.querySelectorAll('.scope-tab');
-
-    function renderScope(key) {
-      const d = scopeData[key];
-      scopePanel.classList.remove('panel-active');
-      void scopePanel.offsetWidth;
-      scopePanel.classList.add('panel-active');
-      scopePanel.innerHTML = `
-        <div class="flex items-baseline justify-between gap-2">
-          <h3 class="font-bold text-base text-ink">${d.title}</h3>
-          <span class="text-sm font-bold text-brand whitespace-nowrap">${d.price}</span>
-        </div>
-        <p class="text-xs font-medium text-muted bg-slate-50 border border-line rounded-lg px-3 py-2">${d.stack}</p>
-        <ul class="space-y-2.5 pt-1">
-          ${d.items.map((item) => `
-            <li class="flex items-start gap-2.5 text-sm text-ink">
-              <span class="mt-1 w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-              <span>${item}</span>
-            </li>
-          `).join('')}
-        </ul>
-      `;
-    }
-
-    renderScope('web');
-
-    scopeTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        scopeTabs.forEach((t) => {
-          t.classList.remove('bg-white', 'text-ink', 'shadow-sm');
-          t.classList.add('text-muted');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('bg-white', 'text-ink', 'shadow-sm');
-        tab.classList.remove('text-muted');
-        tab.setAttribute('aria-selected', 'true');
-        renderScope(tab.dataset.tab);
+    /* ── Scroll reveal ── */
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('up'); obs.unobserve(e.target); }
       });
-    });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // Pricing Calculator
-    const typeBtns = document.querySelectorAll('.calc-type-btn');
-    const addonChecks = document.querySelectorAll('.calc-addon');
-    const totalPriceEl = document.getElementById('total-price-display');
-    const summaryItems = document.getElementById('summary-items');
+    /* ── Pricing calculator ── */
+    let basePrice = 1200000, baseName = 'Landing Page';
 
-    let basePrice = 500000;
-    let baseName = 'Landing Page';
+    function formatVND(n) { return n.toLocaleString('vi-VN') + 'đ'; }
 
-    function formatVND(num) {
-      return num.toLocaleString('vi-VN') + 'đ';
-    }
-
-    function updateCalculator() {
+    function recalc() {
       let total = basePrice;
-      let html = `
-        <div class="flex justify-between font-medium">
-          <span>${baseName}</span>
-          <span>${formatVND(basePrice)}</span>
-        </div>
-      `;
-
-      addonChecks.forEach((chk) => {
-        if (chk.checked) {
-          const price = parseInt(chk.dataset.price, 10);
-          total += price;
-          if (price === 0) {
-            html += `
-              <div class="flex justify-between text-emerald-400">
-                <span>+ ${chk.dataset.name}</span>
-                <span>Miễn phí</span>
-              </div>
-            `;
-          } else {
-            html += `
-              <div class="flex justify-between text-slate-300">
-                <span>+ ${chk.dataset.name}</span>
-                <span>${formatVND(price)}</span>
-              </div>
-            `;
-          }
-        }
+      let addons = '';
+      document.querySelectorAll('.addon-chk:checked').forEach(chk => {
+        const p = +chk.dataset.price;
+        total += p;
+        addons += `<div style="display:flex;justify-content:space-between;color:var(--muted);"><span>+ ${chk.dataset.name}</span><span>+${formatVND(p)}</span></div>`;
       });
-
-      totalPriceEl.textContent = formatVND(total);
-      summaryItems.innerHTML = html;
+      document.getElementById('total-price').textContent = formatVND(total);
+      document.getElementById('summary-list').innerHTML = `
+        <div style="display:flex;justify-content:space-between;color:var(--text);font-weight:600;">
+          <span>${baseName}</span><span>${formatVND(basePrice)}</span>
+        </div>
+        ${addons}
+      `;
     }
 
-    typeBtns.forEach((btn) => {
+    document.querySelectorAll('#type-sel button').forEach(btn => {
       btn.addEventListener('click', () => {
-        typeBtns.forEach((b) => {
-          b.classList.remove('border-2', 'border-brand', 'bg-blue-50/60');
-          b.classList.add('border', 'border-line', 'bg-white');
-          b.querySelector('div:last-child').classList.remove('text-brand', 'font-medium');
-          b.querySelector('div:last-child').classList.add('text-muted');
+        document.querySelectorAll('#type-sel button').forEach(b => {
+          b.classList.remove('active');
+          b.style.border = '1px solid var(--border)';
+          b.style.background = 'transparent';
+          b.style.color = 'var(--muted)';
         });
-        btn.classList.remove('border', 'border-line', 'bg-white');
-        btn.classList.add('border-2', 'border-brand', 'bg-blue-50/60');
-        btn.querySelector('div:last-child').classList.remove('text-muted');
-        btn.querySelector('div:last-child').classList.add('text-brand', 'font-medium');
-
-        basePrice = parseInt(btn.dataset.price, 10);
-        baseName = btn.dataset.name;
-        updateCalculator();
+        btn.classList.add('active');
+        btn.style.border = '1px solid rgba(124,109,250,.55)';
+        btn.style.background = 'rgba(124,109,250,.18)';
+        btn.style.color = '#e0d9ff';
+        basePrice = +btn.dataset.price;
+        baseName  = btn.dataset.name;
+        recalc();
       });
     });
 
-    addonChecks.forEach((chk) => {
-      chk.addEventListener('change', updateCalculator);
-    });
+    document.querySelectorAll('.addon-chk').forEach(c => c.addEventListener('change', recalc));
 
-    // FAQ Accordion
-    document.querySelectorAll('.faq-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector('i');
-        content.classList.toggle('hidden');
-        icon.classList.toggle('rotate-180');
+    /* ── FAQ Accordion ── */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-q').addEventListener('click', () => {
+        const ans  = item.querySelector('.faq-answer');
+        const icon = item.querySelector('.faq-icon');
+        const open = ans.classList.contains('open');
+        // close all
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+        if (!open) { ans.classList.add('open'); icon.classList.add('open'); }
       });
     });
+
+    /* ── Toast notifications ── */
+    const toasts = [
+      { name:'Minh Tuấn', city:'Hà Nội',    type:'Landing Page' },
+      { name:'Thu Hương', city:'TP.HCM',     type:'Web Bán Hàng' },
+      { name:'Bảo Long',  city:'Đà Nẵng',   type:'Web Giới Thiệu' },
+      { name:'Ngọc Linh', city:'Cần Thơ',    type:'Landing Page' },
+      { name:'Tiến Đạt',  city:'Hải Phòng', type:'Web Bán Hàng' },
+    ];
+    let ti = 0;
+
+    function showToast() {
+      const t = toasts[ti++ % toasts.length];
+      const el = document.createElement('div');
+      el.style.cssText = `
+        display:flex;align-items:center;gap:.7rem;
+        padding:.8rem 1rem;
+        background:rgba(13,13,20,.95);
+        border:1px solid rgba(124,109,250,.3);
+        border-radius:.875rem;
+        pointer-events:auto;
+        backdrop-filter:blur(16px);
+        min-width:230px;
+        box-shadow:0 8px 24px -8px rgba(0,0,0,.5);
+      `;
+      el.innerHTML = `
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c6dfa,#22d3ee);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span style="font-size:.8rem;">👤</span>
+        </div>
+        <div>
+          <p style="font-size:.78rem;font-weight:700;color:#f0eeff;">${t.name} · ${t.city}</p>
+          <p style="font-size:.72rem;color:var(--muted);margin-top:.1rem;">Vừa hỏi giá <span style="color:#a78bfa;">${t.type}</span></p>
+        </div>
+      `;
+      el.classList.add('toast-in');
+      document.getElementById('toast-container').prepend(el);
+      setTimeout(() => {
+        el.classList.replace('toast-in','toast-out');
+        setTimeout(() => el.remove(), 400);
+      }, 4000);
+    }
+
+    // Start toasts after 3s, then every 7s
+    setTimeout(() => { showToast(); setInterval(showToast, 7000); }, 3000);
   </script>
 </body>
 </html>
