@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebCode — Phát Triển Website Động &amp; Ứng Dụng Android Theo Yêu Cầu</title>
-  <meta name="description" content="Nhận phát triển website động, hệ thống web đa ngôn ngữ lập trình và ứng dụng Android theo yêu cầu. Trao đổi trực tiếp, quy trình rõ ràng, chi phí hợp lý." />
+  <title>WebCode — Phát Triển Website Động &amp; Ứng Dụng Android</title>
+  <meta name="description" content="Nhận phát triển website động, hệ thống web đa ngôn ngữ và ứng dụng Android theo yêu cầu. Hỗ trợ đa ngôn ngữ miễn phí, quy trình minh bạch." />
 
   <!-- Google Fonts: Be Vietnam Pro + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,46 +33,123 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <style>
+    :root {
+      --bg-base: #070B14;
+      --card-bg: rgba(15, 23, 42, 0.65);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+    }
+
     body {
-      background-color: #090D16;
+      background-color: var(--bg-base);
       color: #F8FAFC;
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       overflow-x: hidden;
     }
 
-    .bg-dots {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 75% 55% at 50% 15%, #000 30%, transparent 100%);
+    /* Architectural Grid + Radial Fade */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 35%, transparent 100%);
     }
 
-    .ui-card {
-      background: rgba(17, 24, 39, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    /* Spotlight Glass Card */
+    .spotlight-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .ui-card:hover {
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.12),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.4);
-      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.8);
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.9), 0 0 24px -8px rgba(56, 189, 248, 0.15);
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.06); }
-    }
-    .ambient-orb {
-      animation: pulseGlow 9s ease-in-out infinite;
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
     }
 
+    /* Ambient Orbs */
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -18px) scale(1.05); }
+    }
+    .orb-float {
+      animation: floatOrb 12s ease-in-out infinite;
+    }
+    .orb-float-slow {
+      animation: floatOrb 16s ease-in-out infinite reverse;
+    }
+
+    /* Subtle Gradient Shimmer on Hero Accent */
+    @keyframes textFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-gradient-text {
+      background: linear-gradient(110deg, #38BDF8, #34D399, #818CF8, #38BDF8);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textFlow 8s ease infinite;
+    }
+
+    /* Active Nav Link Pill */
+    .nav-link {
+      position: relative;
+      padding: 6px 2px;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #38BDF8, #34D399);
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Focus Ring */
     a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 2px solid #38BDF8;
       outline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ambient-orb, .ui-card {
+      .orb-float, .orb-float-slow, .hero-gradient-text, .spotlight-card {
         animation: none !important;
         transition: none !important;
       }
@@ -81,39 +158,40 @@
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Background -->
+  <!-- Background Atmosphere -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute inset-0 bg-dots"></div>
-    <div class="ambient-orb absolute -top-40 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-sky-500/15 blur-[120px]"></div>
-    <div class="ambient-orb absolute top-1/2 -right-32 w-[360px] h-[360px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    <div class="orb-float absolute -top-44 left-1/2 -translate-x-1/2 w-[720px] h-[380px] rounded-full bg-sky-500/15 blur-[130px]"></div>
+    <div class="orb-float-slow absolute top-[42%] -right-32 w-[420px] h-[420px] rounded-full bg-emerald-500/10 blur-[130px]"></div>
+    <div class="orb-float absolute bottom-0 -left-24 w-[380px] h-[380px] rounded-full bg-indigo-500/10 blur-[130px]"></div>
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#090D16]/80 backdrop-blur-xl">
+  <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#070B14]/80 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-md shadow-sky-500/20">
-          <i data-lucide="code-2" class="w-5 h-5 text-slate-950"></i>
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="terminal" class="w-5 h-5 text-slate-950"></i>
         </div>
         <span class="font-bold text-lg tracking-tight text-white">WebCode<span class="text-sky-400">.</span></span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#services" class="hover:text-white transition-colors whitespace-nowrap">Dịch vụ</a>
-        <a href="#tech" class="hover:text-white transition-colors whitespace-nowrap">Công nghệ</a>
-        <a href="#calculator" class="hover:text-white transition-colors whitespace-nowrap">Báo giá</a>
-        <a href="#workflow" class="hover:text-white transition-colors whitespace-nowrap">Quy trình</a>
-        <a href="#faq" class="hover:text-white transition-colors whitespace-nowrap">Hỏi đáp</a>
+        <a href="#services" class="nav-link hover:text-white transition-colors whitespace-nowrap">Dịch vụ</a>
+        <a href="#tech" class="nav-link hover:text-white transition-colors whitespace-nowrap">Công nghệ</a>
+        <a href="#calculator" class="nav-link hover:text-white transition-colors whitespace-nowrap">Báo giá</a>
+        <a href="#workflow" class="nav-link hover:text-white transition-colors whitespace-nowrap">Quy trình</a>
+        <a href="#faq" class="nav-link hover:text-white transition-colors whitespace-nowrap">Hỏi đáp</a>
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
         <a href="https://www.tiktok.com/@supabase_" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-800/50 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap">
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition-colors whitespace-nowrap">
           <i data-lucide="music-2" class="w-3.5 h-3.5 text-pink-400"></i>
           <span>TikTok</span>
         </a>
         <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/20 transition-all whitespace-nowrap">
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:brightness-110 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/20 transition-all whitespace-nowrap">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Liên hệ Facebook</span>
         </a>
@@ -123,63 +201,107 @@
 
   <main class="relative z-10">
 
-    <!-- HERO SECTION -->
-    <section class="max-w-5xl mx-auto px-5 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-20 text-center">
-      <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-xs font-mono font-medium text-sky-300 mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Web Động (Full-Stack) • Ứng Dụng Android</span>
-      </div>
+    <!-- HERO SECTION (2-Column Editorial + Code Architecture Card) -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
-      <h1 class="hero-stagger text-3xl sm:text-5xl md:text-[52px] font-extrabold tracking-tight text-white leading-[1.2] max-w-3xl mx-auto mb-5">
-        Phát Triển Website Động
-        <span class="block mt-1 bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">
-          &amp; Ứng Dụng Android Theo Yêu Cầu
-        </span>
-      </h1>
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-xs font-mono font-medium text-sky-300 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Web Động Full-Stack • Ứng Dụng Android</span>
+          </div>
 
-      <p class="hero-stagger text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
-        Chúng tôi nhận thiết kế và lập trình các hệ thống website động, ứng dụng Android bằng đa dạng ngôn ngữ và công nghệ phù hợp với nhu cầu thực tế của bạn. Quy trình làm việc minh bạch, hỗ trợ tận tình.
-      </p>
+          <h1 class="hero-stagger text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.18] mb-5">
+            Phát Triển Website Động
+            <span class="block mt-1.5 hero-gradient-text">&amp; Ứng Dụng Android Theo Yêu Cầu</span>
+          </h1>
 
-      <!-- Tech Pills -->
-      <div class="hero-stagger flex flex-wrap items-center justify-center gap-2.5 mb-9">
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-sky-300">React / Next.js / Vue</span>
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-emerald-300">Node.js / Python / PHP / Java</span>
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-amber-300">Android (Kotlin / Java / Flutter)</span>
-        <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-purple-300">PostgreSQL / MySQL / Supabase</span>
-      </div>
+          <p class="hero-stagger text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-7">
+            Chúng tôi nhận thiết kế và lập trình website động, hệ thống quản trị và ứng dụng Android bằng đa dạng ngôn ngữ lập trình. Hỗ trợ đa ngôn ngữ hiển thị hoàn toàn miễn phí.
+          </p>
 
-      <!-- Primary CTAs -->
-      <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition-all whitespace-nowrap">
-          <i data-lucide="message-square" class="w-4 h-4"></i>
-          <span>Trao Đổi Qua Facebook</span>
-        </a>
-        <a href="#calculator"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-slate-100 font-semibold text-sm sm:text-base transition-all whitespace-nowrap">
-          <i data-lucide="calculator" class="w-4 h-4 text-sky-400"></i>
-          <span>Tham Khảo Chi Phí</span>
-        </a>
+          <!-- Tech Pills -->
+          <div class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-sky-300">React / Next.js / Vue</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-emerald-300">Node.js / Python / PHP / Java</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-amber-300">Kotlin / Java / Flutter</span>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-sm sm:text-base shadow-xl shadow-sky-500/20 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+              <i data-lucide="message-square" class="w-4 h-4"></i>
+              <span>Trao Đổi Qua Facebook</span>
+            </a>
+            <a href="#calculator"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-slate-700 bg-slate-900/70 hover:bg-slate-800 text-slate-100 font-semibold text-sm sm:text-base transition-all whitespace-nowrap">
+              <i data-lucide="calculator" class="w-4 h-4 text-sky-400"></i>
+              <span>Ước Tính Chi Phí</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Clean Interactive Stack Window -->
+        <div class="lg:col-span-5 hero-stagger">
+          <div class="spotlight-card rounded-2xl p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">project.config.json</span>
+            </div>
+
+            <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-slate-500">{</span>
+  <span class="text-sky-400">"services"</span>: [<span class="text-emerald-300">"Web App"</span>, <span class="text-emerald-300">"Android"</span>],
+  <span class="text-sky-400">"frontend"</span>: [<span class="text-amber-300">"React"</span>, <span class="text-amber-300">"Next.js"</span>, <span class="text-amber-300">"Vue"</span>],
+  <span class="text-sky-400">"backend"</span>:  [<span class="text-purple-300">"Node"</span>, <span class="text-purple-300">"Python"</span>, <span class="text-purple-300">"PHP"</span>],
+  <span class="text-sky-400">"mobile"</span>:   [<span class="text-sky-300">"Kotlin"</span>, <span class="text-sky-300">"Java"</span>, <span class="text-sky-300">"Flutter"</span>],
+  <span class="text-sky-400">"database"</span>: [<span class="text-emerald-300">"PostgreSQL"</span>, <span class="text-emerald-300">"Supabase"</span>],
+  <span class="text-sky-400">"i18n"</span>:     <span class="text-emerald-400 font-semibold">"Miễn phí (Free)"</span>
+<span class="text-slate-500">}</span></code></pre>
+
+            <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Nhận dự án mới
+              </span>
+              <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
+                 class="font-mono text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
+                <span>inbox()</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- SERVICES SECTION -->
     <section id="services" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
-      <div class="text-center mb-11">
-        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Lĩnh vực</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Dịch Vụ Cung Cấp</h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Lĩnh vực</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5">Dịch Vụ Cung Cấp</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+          Lựa chọn công nghệ phù hợp với ngân sách và mục tiêu sử dụng thực tế của từng dự án.
+        </p>
       </div>
 
       <div class="gsap-grid grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="gsap-item ui-card p-6 rounded-2xl flex flex-col justify-between">
+        <div class="gsap-item spotlight-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-5">
               <i data-lucide="server" class="w-5 h-5"></i>
             </div>
             <h3 class="text-lg font-bold text-white mb-2">Website Động &amp; Web App</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-5">
-              Xây dựng website có cơ sở dữ liệu, đăng nhập/phân quyền, trang quản trị Admin, xử lý đơn hàng và kết nối API theo yêu cầu nghiệp vụ.
+              Xây dựng hệ thống có cơ sở dữ liệu, đăng nhập/phân quyền, trang quản trị Admin, xử lý đơn hàng và kết nối API theo yêu cầu nghiệp vụ.
             </p>
           </div>
           <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
@@ -189,7 +311,7 @@
           </a>
         </div>
 
-        <div class="gsap-item ui-card p-6 rounded-2xl flex flex-col justify-between">
+        <div class="gsap-item spotlight-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
               <i data-lucide="smartphone" class="w-5 h-5"></i>
@@ -206,12 +328,12 @@
           </a>
         </div>
 
-        <div class="gsap-item ui-card p-6 rounded-2xl flex flex-col justify-between">
+        <div class="gsap-item spotlight-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
               <i data-lucide="layout-template" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">Landing Page &amp; Website Giới Thiệu</h3>
+            <h3 class="text-lg font-bold text-white mb-2">Landing Page &amp; Giới Thiệu</h3>
             <p class="text-slate-400 text-sm leading-relaxed mb-5">
               Thiết kế trang giới thiệu sản phẩm, dịch vụ hoặc hồ sơ cá nhân với bố cục rõ ràng, hiệu ứng chuyển động mượt và tương thích đa thiết bị.
             </p>
@@ -229,24 +351,36 @@
     <section id="tech" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-11">
         <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Ngăn xếp công nghệ</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Hỗ Trợ Đa Ngôn Ngữ Lập Trình</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5">Hỗ Trợ Đa Ngôn Ngữ Lập Trình</h2>
       </div>
 
       <div class="gsap-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-sky-400 font-mono font-bold text-base mb-1.5">Frontend</div>
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sky-400 font-mono font-bold text-sm">Frontend</span>
+            <i data-lucide="monitor" class="w-4 h-4 text-sky-400/70"></i>
+          </div>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue, Tailwind CSS.</p>
         </div>
-        <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-emerald-400 font-mono font-bold text-base mb-1.5">Backend</div>
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-emerald-400 font-mono font-bold text-sm">Backend</span>
+            <i data-lucide="cpu" class="w-4 h-4 text-emerald-400/70"></i>
+          </div>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Node.js (Express/NestJS), Python (FastAPI/Django), PHP (Laravel), Java.</p>
         </div>
-        <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-amber-400 font-mono font-bold text-base mb-1.5">Android Mobile</div>
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-amber-400 font-mono font-bold text-sm">Android Mobile</span>
+            <i data-lucide="smartphone" class="w-4 h-4 text-amber-400/70"></i>
+          </div>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Kotlin, Java Android Native, Flutter, React Native, đóng gói APK/AAB.</p>
         </div>
-        <div class="gsap-item ui-card p-5 rounded-2xl">
-          <div class="text-purple-400 font-mono font-bold text-base mb-1.5">Database &amp; API</div>
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-purple-400 font-mono font-bold text-sm">Database &amp; API</span>
+            <i data-lucide="database" class="w-4 h-4 text-purple-400/70"></i>
+          </div>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">PostgreSQL, MySQL, MongoDB, Supabase, Firebase, RESTful API.</p>
         </div>
       </div>
@@ -254,10 +388,10 @@
 
     <!-- INTERACTIVE PRICING CALCULATOR -->
     <section id="calculator" class="max-w-5xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
-      <div class="ui-card rounded-3xl p-6 sm:p-9">
+      <div class="spotlight-card rounded-3xl p-6 sm:p-9">
         <div class="text-center mb-8">
           <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Ước tính chi phí</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Bảng Giá Tham Khảo</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5">Bảng Giá Tham Khảo</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">Chi phí thực tế sẽ được trao đổi cụ thể dựa trên yêu cầu chức năng của bạn</p>
         </div>
 
@@ -272,12 +406,12 @@
                   <div class="text-xs text-sky-300 mt-1">Từ 1.200.000đ</div>
                 </button>
                 <button type="button" data-price="2500000" data-name="Website Động (Full-Stack)"
-                        class="calc-type-btn cursor-pointer p-4 rounded-xl border border-slate-700 bg-slate-800/40 text-slate-300 hover:border-slate-500 text-left transition-all">
+                        class="calc-type-btn cursor-pointer p-4 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-300 hover:border-slate-500 text-left transition-all">
                   <div class="font-bold text-sm">Website Động</div>
                   <div class="text-xs text-slate-400 mt-1">Từ 2.500.000đ</div>
                 </button>
                 <button type="button" data-price="3500000" data-name="Ứng dụng Android"
-                        class="calc-type-btn cursor-pointer p-4 rounded-xl border border-slate-700 bg-slate-800/40 text-slate-300 hover:border-slate-500 text-left transition-all">
+                        class="calc-type-btn cursor-pointer p-4 rounded-xl border border-slate-700 bg-slate-900/50 text-slate-300 hover:border-slate-500 text-left transition-all">
                   <div class="font-bold text-sm">App Android</div>
                   <div class="text-xs text-slate-400 mt-1">Từ 3.500.000đ</div>
                 </button>
@@ -287,20 +421,23 @@
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">2. Tính năng bổ sung (tùy chọn):</label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="500000" data-name="Trang quản trị Admin">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-900/50 hover:bg-slate-800/70 cursor-pointer transition-colors">
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-950 border-slate-600" data-price="500000" data-name="Trang quản trị Admin">
                   <span class="text-xs sm:text-sm text-slate-200">Trang quản trị Admin (+500k)</span>
                 </label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="400000" data-name="Tích hợp API / Thanh toán">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-900/50 hover:bg-slate-800/70 cursor-pointer transition-colors">
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-950 border-slate-600" data-price="400000" data-name="Tích hợp API / Thanh toán">
                   <span class="text-xs sm:text-sm text-slate-200">Tích hợp API / Thanh toán (+400k)</span>
                 </label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="350000" data-name="Đa ngôn ngữ (i18n)">
-                  <span class="text-xs sm:text-sm text-slate-200">Hỗ trợ đa ngôn ngữ (+350k)</span>
+                <label class="flex items-center justify-between gap-2 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer transition-colors">
+                  <span class="flex items-center gap-3">
+                    <input type="checkbox" checked class="calc-addon rounded text-emerald-500 focus:ring-0 bg-slate-950 border-slate-600" data-price="0" data-name="Hỗ trợ đa ngôn ngữ">
+                    <span class="text-xs sm:text-sm text-slate-200">Hỗ trợ đa ngôn ngữ</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">FREE</span>
                 </label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800/70 cursor-pointer transition-colors">
-                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-900 border-slate-600" data-price="300000" data-name="Triển khai Server / Hosting">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-700/80 bg-slate-900/50 hover:bg-slate-800/70 cursor-pointer transition-colors">
+                  <input type="checkbox" class="calc-addon rounded text-sky-500 focus:ring-0 bg-slate-950 border-slate-600" data-price="300000" data-name="Hỗ trợ Deploy Server">
                   <span class="text-xs sm:text-sm text-slate-200">Hỗ trợ Deploy lên Server (+300k)</span>
                 </label>
               </div>
@@ -308,10 +445,10 @@
           </div>
 
           <!-- Summary Box -->
-          <div class="rounded-2xl bg-slate-900/90 border border-sky-500/30 p-6 flex flex-col justify-between">
+          <div class="rounded-2xl bg-slate-950/80 border border-sky-500/30 p-6 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-1.5">Chi phí dự kiến</div>
-              <div class="text-3xl font-extrabold text-white mb-1" id="total-price-display">1.200.000đ</div>
+              <div class="text-3xl font-extrabold text-white mb-1 tabular-nums" id="total-price-display">1.200.000đ</div>
               <div class="text-xs text-slate-400 mb-5">Mức giá mang tính tham khảo, có thể trao đổi thêm</div>
 
               <div class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4 mb-6" id="summary-items">
@@ -319,11 +456,15 @@
                   <span>Landing Page / Web Tĩnh</span>
                   <span>1.200.000đ</span>
                 </div>
+                <div class="flex justify-between text-emerald-400">
+                  <span>+ Hỗ trợ đa ngôn ngữ</span>
+                  <span>Miễn phí</span>
+                </div>
               </div>
             </div>
 
             <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
-               class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm text-center shadow-lg shadow-sky-500/20 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap">
+               class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-sm text-center shadow-lg shadow-sky-500/20 transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Trao Đổi Qua Facebook</span>
             </a>
@@ -336,26 +477,26 @@
     <section id="workflow" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-11">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Quy trình</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Quy Trình Làm Việc</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5">Quy Trình Làm Việc</h2>
       </div>
 
       <div class="gsap-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="gsap-item ui-card p-5 rounded-2xl">
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
           <div class="text-xs font-mono font-bold text-sky-400 mb-2">01. Tiếp nhận</div>
           <h3 class="font-bold text-white text-base mb-1.5">Trao đổi yêu cầu</h3>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Tiếp nhận mô tả chức năng, nền tảng (Web hoặc Android) và công nghệ mong muốn.</p>
         </div>
-        <div class="gsap-item ui-card p-5 rounded-2xl">
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
           <div class="text-xs font-mono font-bold text-emerald-400 mb-2">02. Thống nhất</div>
           <h3 class="font-bold text-white text-base mb-1.5">Báo giá &amp; Tiến độ</h3>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Thống nhất phạm vi công việc, chi phí và thời gian hoàn thành dự kiến.</p>
         </div>
-        <div class="gsap-item ui-card p-5 rounded-2xl">
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
           <div class="text-xs font-mono font-bold text-amber-400 mb-2">03. Phát triển</div>
           <h3 class="font-bold text-white text-base mb-1.5">Lập trình &amp; Kiểm thử</h3>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Xây dựng giao diện, backend/database hoặc app Android, gửi bản chạy thử để kiểm tra.</p>
         </div>
-        <div class="gsap-item ui-card p-5 rounded-2xl">
+        <div class="gsap-item spotlight-card p-5 rounded-2xl">
           <div class="text-xs font-mono font-bold text-purple-400 mb-2">04. Bàn giao</div>
           <h3 class="font-bold text-white text-base mb-1.5">Nghiệm thu &amp; Hỗ trợ</h3>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Bàn giao đầy đủ mã nguồn, hướng dẫn cài đặt hoặc hỗ trợ đưa lên server.</p>
@@ -367,11 +508,11 @@
     <section id="faq" class="max-w-3xl mx-auto px-5 sm:px-6 py-16 border-t border-white/[0.06]">
       <div class="text-center mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Giải đáp</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Câu Hỏi Thường Gặp</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5">Câu Hỏi Thường Gặp</h2>
       </div>
 
       <div class="space-y-3">
-        <div class="ui-card rounded-2xl overflow-hidden">
+        <div class="spotlight-card rounded-2xl overflow-hidden">
           <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
             <span>Có nhận làm theo ngôn ngữ lập trình chỉ định không?</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
@@ -381,7 +522,17 @@
           </div>
         </div>
 
-        <div class="ui-card rounded-2xl overflow-hidden">
+        <div class="spotlight-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
+            <span>Tính năng đa ngôn ngữ có tính thêm phí không?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Không. Hỗ trợ đa ngôn ngữ hiển thị (ví dụ Tiếng Việt / Tiếng Anh) được tích hợp miễn phí khi bạn đặt làm website hoặc app.
+          </div>
+        </div>
+
+        <div class="spotlight-card rounded-2xl overflow-hidden">
           <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
             <span>App Android có bàn giao cả file APK và mã nguồn không?</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
@@ -391,7 +542,7 @@
           </div>
         </div>
 
-        <div class="ui-card rounded-2xl overflow-hidden">
+        <div class="spotlight-card rounded-2xl overflow-hidden">
           <button type="button" class="faq-btn cursor-pointer w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white">
             <span>Thời gian hoàn thành một dự án là bao lâu?</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
@@ -406,7 +557,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-white/[0.06] bg-[#060910] relative z-10">
+  <footer class="border-t border-white/[0.06] bg-[#050810] relative z-10">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
@@ -438,13 +589,23 @@
   <!-- Floating Facebook Button -->
   <a href="https://www.facebook.com/tralaledo.cs" target="_blank" rel="noopener noreferrer"
      aria-label="Liên hệ Facebook"
-     class="fixed bottom-5 right-5 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-xl shadow-sky-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+     class="fixed bottom-5 right-5 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-sky-400 to-emerald-400 text-slate-950 shadow-xl shadow-sky-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
     <i data-lucide="message-circle" class="w-6 h-6"></i>
   </a>
 
   <script>
     lucide.createIcons();
 
+    // Mouse Spotlight Effect on Cards
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // GSAP Motion (Respects prefers-reduced-motion)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!prefersReducedMotion && typeof gsap !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
@@ -462,11 +623,11 @@
         gsap.from(items, {
           scrollTrigger: {
             trigger: grid,
-            start: 'top 85%',
+            start: 'top 86%',
             once: true,
           },
           opacity: 0,
-          scale: 0.94,
+          scale: 0.95,
           y: 16,
           duration: 0.45,
           stagger: { each: 0.07, from: 'start' },
@@ -475,7 +636,7 @@
       });
     }
 
-    // Pricing Calculator
+    // Pricing Calculator with smooth number animation
     const typeBtns = document.querySelectorAll('.calc-type-btn');
     const addonChecks = document.querySelectorAll('.calc-addon');
     const totalPriceEl = document.getElementById('total-price-display');
@@ -483,9 +644,31 @@
 
     let basePrice = 1200000;
     let baseName = 'Landing Page / Web Tĩnh';
+    let currentDisplayedPrice = 1200000;
 
     function formatVND(num) {
-      return num.toLocaleString('vi-VN') + 'đ';
+      return Math.round(num).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function animatePrice(targetPrice) {
+      if (prefersReducedMotion || typeof gsap === 'undefined') {
+        totalPriceEl.textContent = formatVND(targetPrice);
+        currentDisplayedPrice = targetPrice;
+        return;
+      }
+      const obj = { val: currentDisplayedPrice };
+      gsap.to(obj, {
+        val: targetPrice,
+        duration: 0.35,
+        ease: 'power2.out',
+        onUpdate: () => {
+          totalPriceEl.textContent = formatVND(obj.val);
+        },
+        onComplete: () => {
+          currentDisplayedPrice = targetPrice;
+          totalPriceEl.textContent = formatVND(targetPrice);
+        },
+      });
     }
 
     function updateCalculator() {
@@ -501,16 +684,25 @@
         if (chk.checked) {
           const price = parseInt(chk.dataset.price, 10);
           total += price;
-          html += `
-            <div class="flex justify-between text-slate-400">
-              <span>+ ${chk.dataset.name}</span>
-              <span>${formatVND(price)}</span>
-            </div>
-          `;
+          if (price === 0) {
+            html += `
+              <div class="flex justify-between text-emerald-400">
+                <span>+ ${chk.dataset.name}</span>
+                <span>Miễn phí</span>
+              </div>
+            `;
+          } else {
+            html += `
+              <div class="flex justify-between text-slate-400">
+                <span>+ ${chk.dataset.name}</span>
+                <span>${formatVND(price)}</span>
+              </div>
+            `;
+          }
         }
       });
 
-      totalPriceEl.textContent = formatVND(total);
+      animatePrice(total);
       summaryItems.innerHTML = html;
     }
 
@@ -518,9 +710,9 @@
       btn.addEventListener('click', () => {
         typeBtns.forEach((b) => {
           b.classList.remove('border-sky-500', 'bg-sky-500/15', 'text-white');
-          b.classList.add('border-slate-700', 'bg-slate-800/40', 'text-slate-300');
+          b.classList.add('border-slate-700', 'bg-slate-900/50', 'text-slate-300');
         });
-        btn.classList.remove('border-slate-700', 'bg-slate-800/40', 'text-slate-300');
+        btn.classList.remove('border-slate-700', 'bg-slate-900/50', 'text-slate-300');
         btn.classList.add('border-sky-500', 'bg-sky-500/15', 'text-white');
 
         basePrice = parseInt(btn.dataset.price, 10);
